@@ -28,7 +28,7 @@ dependencies = [
     "fastmcp>=3,<5",
     # PDF text extraction (Rust, prebuilt wheels). Pinned while pre-1.0:
     # the extracted text is what users read and what the index stores.
-    "pdf-inspector==0.2.6",
+    "pdf-inspector==1.27.1",
     # HTML attachments to Markdown.
     "markdownify>=1.2",
     # Accent folding for search.

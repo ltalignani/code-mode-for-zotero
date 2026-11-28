@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "code-mode-for-zotero"
+version = "0.1.0"
+description = "A local MCP server that lets an AI assistant read your Zotero library by writing short Python scripts, run in a sandbox, with page-level passage search."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Loïc Talignani" },
+    { name = "Thierry Valéro" },
+]
+keywords = ["zotero", "mcp", "model context protocol", "code mode", "rag", "bibliography", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    # MCP server. Majors 3 and 4 are supported; 5 is untested.
+    "fastmcp>=3,<5",
+    # PDF text extraction (Rust, prebuilt wheels). Pinned while pre-1.0:
+    # the extracted text is what users read and what the index stores.
+    "pdf-inspector==0.2.6",
+    # HTML attachments to Markdown.
+    "markdownify>=1.2",
+    # Accent folding for search.
+    "unidecode>=1.3",
+    # French and English word stems for keyword search. Pure Python.
+    "snowballstemmer>=2.2",
+    # Calls to the embeddings endpoint the user configures. Nothing else.
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# Vector search. Without numpy the index runs on keywords only.
+embeddings = ["numpy>=1.26"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "numpy>=1.26"]
+
+[project.scripts]
+code-mode-zotero = "code_mode_zotero.codemode_server:main"
+
+[project.urls]
+Homepage = "https://github.com/ltalignani/code-mode-for-zotero"
+Issues = "https://github.com/ltalignani/code-mode-for-zotero/issues"
+Changelog = "https://github.com/ltalignani/code-mode-for-zotero/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/code_mode_zotero"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "SECURITY.md", "PRIVACY.md"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# Long SQL and test literals read better unwrapped; zip() over equal-length
+# sequences is the norm here.
+ignore = ["E501", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

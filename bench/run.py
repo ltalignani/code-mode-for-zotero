@@ -38,6 +38,7 @@ SYSTEM_PROMPT = (
     "passage, give its page as 'p. N'. If something cannot be found or read, say so plainly. "
     "Answer in the language of the user."
 )
+RETRY_WAITS = (5, 15, 30, 60, 120, 240, 300)  # seconds between tries on 429 / 5xx
 TOOL_RESULT_CAP = 30_000  # characters; larger results are cut and the cut is recorded
 
 
@@ -57,6 +58,7 @@ class OpenAICompatModel:
                  max_tokens: int | None = None):
         self.name, self.base_url, self.model, self.api_key, self.timeout = name, base_url.rstrip("/"), model, api_key, timeout
         self.max_tokens = max_tokens
+        self.waited = 0.0  # seconds spent waiting out rate limits, reported per run
 
     def complete(self, messages: list[dict], tools: list[dict]) -> dict:
         import httpx
@@ -65,7 +67,17 @@ class OpenAICompatModel:
         body = {"model": self.model, "messages": messages, "tools": tools, "temperature": 0}
         if self.max_tokens:
             body["max_tokens"] = self.max_tokens
-        response = httpx.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=self.timeout)
+        # Rate limits (429) and overloaded backends (5xx) are waited out:
+        # shared endpoints such as Albert throttle long runs.
+        for wait in RETRY_WAITS:
+            response = httpx.post(f"{self.base_url}/chat/completions", json=body, headers=headers,
+                                  timeout=self.timeout)
+            if response.status_code != 429 and response.status_code < 500:
+                break
+            retry_after = response.headers.get("retry-after", "")
+            pause = min(float(retry_after), 300) if retry_after.replace(".", "", 1).isdigit() else wait
+            self.waited += pause
+            time.sleep(pause)
         response.raise_for_status()
         return response.json()
 
@@ -134,6 +146,7 @@ async def run_task(task: dict, model: ChatModel, client: Any, tools: list[dict],
     record: dict = {"answer": None, "calls": [], "turns": 0, "prompt_tokens": 0, "completion_tokens": 0,
                     "error": None}
     started = time.monotonic()
+    waited_before = getattr(model, "waited", 0.0)
     try:
         for _ in range(max_turns):
             reply = await asyncio.to_thread(model.complete, messages, tools)
@@ -168,12 +181,33 @@ async def run_task(task: dict, model: ChatModel, client: Any, tools: list[dict],
             record["error"] = f"no final answer after {max_turns} turns"
     except Exception as exc:
         record["error"] = f"{type(exc).__name__}: {exc}"[:500]
-    record["seconds"] = round(time.monotonic() - started, 1)
+    waited = getattr(model, "waited", 0.0) - waited_before
+    record["rate_limited_seconds"] = round(waited, 1)
+    record["seconds"] = round(time.monotonic() - started - waited, 1)  # time spent working, not waiting
     return record
 
 
+def finished_runs(out: Path) -> set[tuple]:
+    """(config, model, task) already run without an endpoint error."""
+    done = set()
+    if out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if not (r.get("error") or "").startswith(("HTTPStatusError", "ConnectError", "ReadTimeout")):
+                done.add((r["config"], r["model"], r["task"]))
+    return done
+
+
+def drop_unfinished(out: Path) -> None:
+    """Remove runs that failed on the endpoint, so a resumed run replaces them."""
+    if out.exists():
+        keep = [line for line in out.read_text(encoding="utf-8").splitlines()
+                if not (json.loads(line).get("error") or "").startswith(("HTTPStatusError", "ConnectError", "ReadTimeout"))]
+        out.write_text("".join(line + "\n" for line in keep), encoding="utf-8")
+
+
 async def run_config(library: Path, config_name: str, spec: dict, models: list[ChatModel], tasks: list[dict],
-                     out: Path, max_turns: int) -> None:
+                     out: Path, max_turns: int, skip: set[tuple] = frozenset()) -> None:
     from fastmcp import Client
     from fastmcp.client.transports import StdioTransport
 
@@ -186,6 +220,8 @@ async def run_config(library: Path, config_name: str, spec: dict, models: list[C
         definition_tokens = len(json.dumps(tools)) // 4
         for model in models:
             for task in tasks:
+                if (config_name, model.name, task["id"]) in skip:
+                    continue
                 record = await run_task(task, model, client, tools, max_turns)
                 record.update({"task": task["id"], "usecase": task["usecase"], "model": model.name,
                                "config": config_name, "tools": len(tools), "tool_def_tokens": definition_tokens,
@@ -221,6 +257,8 @@ def main(argv: list[str]) -> int:
     r.add_argument("--tasks", default="all")
     r.add_argument("--max-turns", type=int, default=12)
     r.add_argument("--out", type=Path)
+    r.add_argument("--resume", action="store_true",
+                   help="skip runs already in --out; rerun those that failed on the endpoint (429, timeouts)")
     args = parser.parse_args(argv)
     spec = json.loads((BENCH / "models.json").read_text(encoding="utf-8"))
     if args.command == "prepare":
@@ -233,8 +271,13 @@ def main(argv: list[str]) -> int:
     models = load_models(args.models.split(","), spec)
     out = args.out or BENCH / "results" / f"{dt.date.today().isoformat()}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
+    skip: set[tuple] = set()
+    if args.resume:
+        drop_unfinished(out)
+        skip = finished_runs(out)
+        print(f"resuming: {len(skip)} runs already done", flush=True)
     for config_name in args.configs.split(","):
-        asyncio.run(run_config(args.library, config_name, spec, models, tasks, out, args.max_turns))
+        asyncio.run(run_config(args.library, config_name, spec, models, tasks, out, args.max_turns, skip))
     print(f"results appended to {out}")
     return 0
 

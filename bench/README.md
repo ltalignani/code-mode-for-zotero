@@ -43,10 +43,10 @@ Reference answers never come from the system under test: metadata answers are co
 
 ```bash
 python bench/run.py prepare /tmp/benchlib                     # builds the keyword and hybrid indexes
-python bench/run.py run /tmp/benchlib --models gpt-oss-120b,qwen3-coder-30b --configs hybrid,keyword,noindex
+python bench/run.py run /tmp/benchlib --models gpt-oss-120b,qwen3-coder-30b --configs hybrid,keyword,noindex [--resume]
 python bench/score.py bench/results/*.jsonl --md bench/results/report.md
 ```
 
-Each task is one conversation at temperature 0 with the same system prompt for every model. A run records the answer, every tool call, prompt and completion tokens as reported by the endpoint, and wall time. On Linux, add `ZOTERO_MCP_SANDBOX=relaxed`.
+Each task is one conversation at temperature 0 with the same system prompt for every model. A run records the answer, every tool call, prompt and completion tokens as reported by the endpoint, and wall time, not counting time spent waiting out rate limits (429), which is retried and reported separately. `--resume` reruns only what failed on the endpoint. On Linux, add `ZOTERO_MCP_SANDBOX=relaxed`.
 
 Scoring (`score.py`) is literal so it can be checked by hand: items count as named by Zotero key, citation key or DOI; pages as "p. N" or "page N"; numbers with a dot or a comma. No model judges another.

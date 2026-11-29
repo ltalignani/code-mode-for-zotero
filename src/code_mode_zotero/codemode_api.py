@@ -217,33 +217,111 @@ class ZoteroAPI:
     # -- search ------------------------------------------------------------
     def search(
         self,
-        query: str,
+        query: str = "",
         *,
         mode: str = "titleCreatorYear",
         item_type: str = "-attachment",
         tags: list[str] | None = None,
         collection: str | None = None,
         include_subcollections: bool = False,
-        limit: int = 10,
+        library: str | int | None = None,
+        limit: int = 50,
         detail: str = "summary",
     ) -> list[dict]:
-        """Search the library and return compact records.
+        """Search the library and return compact records, at most ``limit``.
 
-        ``mode`` is Zotero's ``qmode`` (``titleCreatorYear`` or ``everything``).
-        ``collection`` is a collection key. ``limit`` is capped at
-        :data:`MAX_LIMIT`.
+        ``query`` matches titles, creators and years (``mode="everything"``
+        also searches all fields and notes); an empty query lists everything
+        that passes the other filters. ``tags`` keeps items carrying every
+        listed tag. ``collection`` is a collection name or key (see
+        :meth:`collections`). ``library`` is a library name or id (see
+        :meth:`libraries`). ``limit`` defaults to 50 and is capped at 200:
+        if you get exactly ``limit`` records there may be more.
         """
         limit = max(1, min(int(limit), MAX_LIMIT))
+        key = self._collection_key(collection) if collection else None
         items = self.backend.search_items(
             query,
             qmode=mode,
             item_type=item_type,
             tag=tags,
-            limit=limit,
-            collection_keys=[collection] if collection else None,
+            limit=MAX_LIMIT if library is not None else limit,
+            collection_keys=[key] if key else None,
             include_subcollections=include_subcollections,
         )
-        return self._with_citekeys([compact_item(i, detail=detail) for i in items[:limit]])
+        records = self._with_citekeys([compact_item(i, detail=detail) for i in items])
+        if library is not None:
+            wanted = self._library_name(library)
+            records = [r for r in records if r.get("library") == wanted]
+        return records[:limit]
+
+    def collections(self) -> list[dict]:
+        """Every collection: ``key``, ``name``, ``parent`` (the parent's name)
+        and ``path`` ("Mosquitoes/Aedes"). Pass a name or key to
+        ``search(collection=...)``; ``include_subcollections=True`` adds the
+        items of nested collections."""
+        raw = [c.get("data", c) for c in self.backend.list_collections()]
+        by_key = {c["key"]: c for c in raw}
+
+        def path(c: dict) -> str:
+            parts, seen = [c["name"]], {c["key"]}
+            while c.get("parentCollection") and c["parentCollection"] in by_key and c["parentCollection"] not in seen:
+                c = by_key[c["parentCollection"]]
+                seen.add(c["key"])
+                parts.append(c["name"])
+            return "/".join(reversed(parts))
+
+        out = []
+        for c in raw:
+            parent = by_key.get(c.get("parentCollection") or "")
+            out.append({k: v for k, v in {"key": c["key"], "name": c["name"],
+                                          "parent": parent["name"] if parent else None, "path": path(c)}.items() if v})
+        return sorted(out, key=lambda c: c["path"].casefold())
+
+    def tags(self) -> list[str]:
+        """Every tag used in the library, sorted."""
+        return sorted(self.backend.list_tags(), key=str.casefold)
+
+    def libraries(self) -> list[dict]:
+        """The libraries in scope (personal and groups): ``name``, ``id``
+        (0 for the personal library, else the group id) and ``items``, the
+        number of regular items. Pass a name or id to ``search(library=...)``."""
+        reader = getattr(self.backend, "_reader", None)
+        counts: dict[str, int] = {}
+        for item in self.backend.list_items("-attachment", limit=1_000_000):
+            if (item.get("data") or {}).get("itemType") in _NOT_BIBLIOGRAPHIC:
+                continue
+            name = (item.get("library") or {}).get("name") or "My Library"
+            counts[name] = counts.get(name, 0) + 1
+        ids = {}
+        if reader is not None and hasattr(reader, "_get_connection"):
+            try:
+                conn = reader._get_connection()
+                ids = dict(conn.execute("SELECT name, groupID FROM groups").fetchall())
+            except Exception:
+                ids = {}
+        return [{"name": name, "id": ids.get(name, 0), "items": n} for name, n in sorted(counts.items())]
+
+    def _collection_key(self, ref: str) -> str:
+        if _ITEM_KEY.fullmatch(ref):  # already a key: no lookup
+            return ref
+        options = self.collections()
+        if any(c["key"] == ref for c in options):
+            return ref
+        folded = ref.strip().casefold()
+        matches = [c for c in options if folded in (c["name"].casefold(), c["path"].casefold())]
+        if len(matches) == 1:
+            return matches[0]["key"]
+        names = ", ".join(c["path"] for c in options) or "none"
+        problem = "several collections are called" if matches else "no collection is called"
+        raise ValueError(f"{problem} {ref!r}; collections: {names}")
+
+    def _library_name(self, ref: str | int) -> str:
+        libs = self.libraries()
+        for lib in libs:
+            if str(ref).casefold() in (lib["name"].casefold(), str(lib["id"])):
+                return lib["name"]
+        raise ValueError(f"no library {ref!r}; libraries: {', '.join(lib['name'] for lib in libs)}")
 
     # -- items -------------------------------------------------------------
     def get_item(self, ref: str, *, detail: str = "summary") -> dict | None:

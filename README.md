@@ -23,7 +23,8 @@ All read-only. Records are small flat dicts (key, title, creators, year, DOI, ta
 
 | Function | Returns |
 |---|---|
-| `zotero.search(query, ...)` | Items matching a query, at most 200 |
+| `zotero.search(query, collection, library, tags, ...)` | Items matching a query and filters (collection and library by name), 50 by default, at most 200 |
+| `zotero.collections()`, `zotero.libraries()`, `zotero.tags()` | What the library contains, to filter on |
 | `zotero.get_item(ref, detail)` | One item, by Zotero key, citation key or Better BibTeX key |
 | `zotero.fulltext(ref, first, last)` | The text of an item's PDF, one entry per page |
 | `zotero.find(ref, query)` | Paragraphs of one document that contain every word, with page numbers |

@@ -10,8 +10,10 @@ Markdown, with a per-task grid.
 
 Scoring is deliberately literal so that it can be checked by hand:
 
-* items count as named when their Zotero key, citation key or DOI appears
-  in the answer; the benchmark's duplicate counts as its original;
+* items count as named when their Zotero key, citation key, DOI or full
+  title appears in the answer, or "Lastname et al. (year)" when no other
+  item shares that first author and year; the benchmark's duplicate counts
+  as its original;
 * a page counts when written "p. N", "page N", "pages N" or "N" right after
   "à la page";
 * numbers match with a dot or a comma as decimal separator;
@@ -55,15 +57,31 @@ def numbers_in(text: str) -> set[str]:
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text)}
 
 
+def flat(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", fold(text)))
+
+
 def named_keys(answer: str, layout: dict) -> set[str]:
+    """Items the answer identifies: by key, citation key, DOI, full title, or
+    "Lastname et al. (year)" when that pair belongs to one item only."""
     folded = fold(answer)
+    flattened = flat(answer)
     upper = answer.upper()
     found = set()
     every = list(layout["items"])
+    pairs: dict[tuple, list[str]] = defaultdict(list)
     for item in every:
+        if item.get("first_author") and item.get("year"):
+            pairs[(item["first_author"], item["year"])].append(item["key"])
+    for item in every:
+        title = flat(item.get("title", ""))
         if (item["key"] in upper or fold(item["citationKey"]) in folded
-                or fold(item["doi"]) in folded):
+                or fold(item["doi"]) in folded
+                or (len(title) >= 25 and title[:80] in flattened)):
             found.add(item["key"])
+    for (last, year), keys in pairs.items():
+        if len(keys) == 1 and re.search(rf"\b{re.escape(last)}\b[^.\n]{{0,25}}\b{year}\b", flattened):
+            found.add(keys[0])
     for key in layout["special"].values():
         if isinstance(key, str) and key in upper:
             found.add(key)
@@ -71,6 +89,18 @@ def named_keys(answer: str, layout: dict) -> set[str]:
     if duplicate and duplicate["key"] in upper:
         found.add(duplicate["of"])
     return found
+
+
+def with_titles(layout: dict) -> dict:
+    """Add each item's title, first author's last name and year from corpus.json."""
+    corpus = {a["doi"]: a for a in json.loads((BENCH / "corpus.json").read_text(encoding="utf-8"))}
+    for item in layout["items"]:
+        article = corpus.get(item["doi"])
+        if article:
+            item["title"] = article["title"]
+            item["year"] = article["date"][:4]
+            item["first_author"] = flat(article["authors"][0].split()[-1]) if article["authors"] else ""
+    return layout
 
 
 def pages_in(answer: str) -> set[int]:
@@ -128,7 +158,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--md", type=Path)
     args = parser.parse_args(argv)
     tasks = {t["id"]: t for t in json.loads((BENCH / "tasks.json").read_text(encoding="utf-8"))}
-    layout = json.loads((BENCH / "library.json").read_text(encoding="utf-8"))
+    layout = with_titles(json.loads((BENCH / "library.json").read_text(encoding="utf-8")))
     runs = [json.loads(line) for path in args.results for line in path.read_text(encoding="utf-8").splitlines() if line]
     groups: dict[tuple, list] = defaultdict(list)
     for run in runs:

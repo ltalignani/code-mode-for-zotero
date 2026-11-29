@@ -123,7 +123,7 @@ def create_server(api: object | None = None) -> FastMCP:
 
     @mcp.tool
     async def execute(code: str, timeout_seconds: int = 30) -> str:
-        """Run Python code that reads the user's Zotero library, and get back what it prints. In the code, a global `zotero` offers search(query), get_item(ref), fulltext(ref), find(ref, query) and passages(query), a search by meaning over the PDF text that returns pages. These are Python functions, not tools: call them inside your code, for example code="for h in zotero.passages('kdr resistance', limit=5): print(h.get('citationKey'), h.get('page'), h['text'][:200])". Results are dicts and lists; only what you print (or a final bare expression) comes back, so filter in code. Read-only, no network or file access. See api_docs for arguments and record fields."""
+        """Run Python code that reads the user's Zotero library, and get back what it prints. In the code, a global `zotero` offers search(query, collection=, library=, tags=), collections(), libraries(), tags(), get_item(ref), fulltext(ref), find(ref, query) and passages(query), a search by meaning over the PDF text that returns pages. These are Python functions, not tools: call them inside your code, for example code="for h in zotero.passages('kdr resistance', limit=5): print(h.get('citationKey'), h.get('page'), h['text'][:200])". Results are dicts and lists; only what you print (or a final bare expression) comes back, so filter in code. Read-only, no network or file access. See api_docs for arguments and record fields."""
         timeout = max(1, min(int(timeout_seconds), 120))
 
         def run() -> sandbox.RunResult:

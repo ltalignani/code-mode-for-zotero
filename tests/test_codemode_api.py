@@ -96,12 +96,12 @@ def test_year_prefers_parsed_date_then_falls_back_to_text():
 def test_search_passes_filters_through_and_compacts():
     backend = FakeBackend([_item()])
     out = ZoteroAPI(backend).search(
-        "kdr", mode="everything", tags=["aedes"], collection="COLL0001", limit=5
+        "kdr", mode="everything", tags=["aedes"], collection="CQLL2222", limit=5
     )
     assert out[0]["title"].startswith("Kdr")
     assert backend.search_kwargs["qmode"] == "everything"
     assert backend.search_kwargs["tag"] == ["aedes"]
-    assert backend.search_kwargs["collection_keys"] == ["COLL0001"]
+    assert backend.search_kwargs["collection_keys"] == ["CQLL2222"]
     assert backend.search_kwargs["limit"] == 5
 
 
@@ -311,3 +311,19 @@ def test_an_item_in_the_trash_is_marked_when_asked_for_by_key():
     item = {"key": "AAAA2222", "data": {"itemType": "journalArticle", "title": "Gone", "deleted": 1}}
     assert compact_item(item)["inTrash"] is True
     assert "inTrash" not in compact_item({"key": "BBBB2222", "data": {"itemType": "book", "title": "Here"}})
+
+
+class _CollectionBackend(FakeBackend):
+    def list_collections(self, include_trashed=False):
+        return [{"key": "COLL2222", "data": {"key": "COLL2222", "name": "Mosquitoes", "parentCollection": False}},
+                {"key": "COLL3333", "data": {"key": "COLL3333", "name": "Aedes", "parentCollection": "COLL2222"}}]
+
+
+def test_collections_have_paths_and_search_takes_a_name():
+    backend = _CollectionBackend([_plain("AAAA2222")])
+    api = ZoteroAPI(backend, bbt=None)
+    assert [c["path"] for c in api.collections()] == ["Mosquitoes", "Mosquitoes/Aedes"]
+    assert api._collection_key("aedes") == "COLL3333"
+    assert api._collection_key("COLL2222") == "COLL2222"
+    with pytest.raises(ValueError, match="collections: Mosquitoes, Mosquitoes/Aedes"):
+        api._collection_key("Culex")

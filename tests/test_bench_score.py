@@ -65,3 +65,17 @@ def test_an_error_or_an_empty_answer_fails():
     task = {"gold": {"kind": "count", "value": 3}}
     assert not score_mod.score({"answer": None, "calls": [], "error": "timeout"}, task, LAYOUT)["passed"]
     assert score_mod.score(run("Il y en a 3."), task, LAYOUT)["passed"]
+
+
+def test_titles_and_unambiguous_author_year_identify_items():
+    layout = {"items": [
+        {"key": "AAAA2222", "citationKey": "x", "doi": "d1", "title": "Heritable CRISPR/Cas9 genome editing in Aedes aegypti",
+         "first_author": "dong", "year": "2015"},
+        {"key": "BBBB2222", "citationKey": "y", "doi": "d2", "title": "Another paper on mosquitoes and their genomes",
+         "first_author": "smith", "year": "2015"},
+        {"key": "CCCC2222", "citationKey": "z", "doi": "d3", "title": "A third paper about vector control in Africa",
+         "first_author": "smith", "year": "2015"},
+    ], "special": {}}
+    assert score_mod.named_keys("Dong et al., 2015 report 5.5 %", layout) == {"AAAA2222"}
+    assert score_mod.named_keys("Smith et al. (2015)", layout) == set()  # two Smith 2015: ambiguous
+    assert score_mod.named_keys("« Another paper on mosquitoes and their genomes »", layout) == {"BBBB2222"}

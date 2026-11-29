@@ -55,7 +55,7 @@ def call(server, tool, **args):
 
 def test_two_tools_only(server):
     names = {t.name for t in asyncio.run(server.list_tools())}
-    assert names == {"search_api", "execute"}
+    assert names == {"api_docs", "execute"}
 
 
 def test_tool_definitions_stay_small(server):
@@ -72,12 +72,12 @@ def test_docs_list_the_public_methods_and_the_record_fields():
     assert "citationKey" in docs and "creatorCount" in docs
 
 
-def test_search_api_narrows_by_word(server):
-    full = call(server, "search_api")
-    narrow = call(server, "search_api", query="fulltext")
+def test_api_docs_narrows_by_word(server):
+    full = call(server, "api_docs")
+    narrow = call(server, "api_docs", topic="fulltext")
     assert "zotero.get_item(" in full and "zotero.fulltext(" in narrow
     assert "zotero.get_item(" not in narrow
-    assert "Nothing matches" in call(server, "search_api", query="zzzz")
+    assert "No documentation mentions" in call(server, "api_docs", topic="zzzz")
 
 
 def test_execute_runs_a_script_against_the_library(server):
@@ -157,8 +157,8 @@ def test_check_embeddings_accepts_a_model_that_understands_translations(monkeypa
     assert "dimensions: 2" in capsys.readouterr().out
 
 
-def test_search_api_returns_whole_methods_not_paragraphs(server):
-    text = call(server, "search_api", query="passages")
+def test_api_docs_returns_whole_methods_not_paragraphs(server):
+    text = call(server, "api_docs", topic="passages")
     assert "zotero.passages(" in text
     assert "``keys`` limits the search" in text  # a later paragraph of the same docstring
     assert text.lstrip().startswith("zotero.")
@@ -166,7 +166,7 @@ def test_search_api_returns_whole_methods_not_paragraphs(server):
 
 def test_the_tool_description_mentions_passages(server):
     execute = next(t for t in asyncio.run(server.list_tools()) if t.name == "execute")
-    assert "passages()" in execute.description
+    assert "passages(query)" in execute.description
 
 
 def test_local_mode_is_the_default_but_never_overrides_the_environment(monkeypatch):
@@ -176,3 +176,9 @@ def test_local_mode_is_the_default_but_never_overrides_the_environment(monkeypat
     import os
 
     assert os.environ["ZOTERO_LOCAL"] == "true" and os.environ["ZOTERO_BACKEND"] == "api"
+
+
+def test_tool_descriptions_say_the_zotero_functions_are_called_in_code(server):
+    tools = {t.name: t for t in asyncio.run(server.list_tools())}
+    assert "does not search the library" in tools["api_docs"].description
+    assert "not tools" in tools["execute"].description

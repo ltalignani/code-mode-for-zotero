@@ -9,6 +9,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `import zotero` works inside scripts and gives the same API object; two of four models tested start scripts that way.
 - Benchmark (`bench/`): a reproducible 200-article Zotero library built from CC BY PLOS papers, with hard cases, and 31 tasks with reference answers.
 
+### Changed
+- The `search_api` tool is renamed `api_docs`, and both tool descriptions now say that the `zotero.*` functions are called inside `execute` code. In the first benchmark pass, gpt-oss-120b called `search_api` as if it searched the library (224 calls against 70 to `execute`) and called `passages` and `get_item` as tools, which used up its turns. The definitions grow from about 260 to 350 tokens.
+
 ### Fixed
 - The tests of the `zotero.*` API (30) and of PDF extraction (29) were left out of 0.1.0 or skipped; they run again. PyMuPDF and reportlab are test-only dependencies.
 

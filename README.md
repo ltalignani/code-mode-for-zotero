@@ -12,10 +12,10 @@ A classic Zotero MCP server exposes one tool per operation, which puts thousands
 
 | Tool | What it does |
 |---|---|
-| `search_api(query="")` | Lists the `zotero.*` functions a script can call, with their documentation. |
+| `api_docs(topic="")` | Lists the `zotero.*` functions a script can call, with their documentation. |
 | `execute(code, timeout_seconds=30)` | Runs a script and returns what it printed. |
 
-The two definitions take about 230 tokens. A search over 200 items, a filter and a sort happen inside the script, and only the five lines the script prints reach the model.
+The two definitions take about 350 tokens. A search over 200 items, a filter and a sort happen inside the script, and only the five lines the script prints reach the model.
 
 ## What a script can call
 

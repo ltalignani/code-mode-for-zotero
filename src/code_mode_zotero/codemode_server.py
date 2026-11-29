@@ -1,6 +1,6 @@
 """Code Mode for Zotero: an MCP server with two tools instead of dozens.
 
-``search_api`` tells the model what it can call; ``execute`` runs a short
+``api_docs`` documents what scripts can call; ``execute`` runs a short
 Python program it wrote, with a ``zotero`` object bound to
 :class:`~code_mode_zotero.codemode_api.ZoteroAPI`. The model filters, sorts and
 joins inside the program and only what it prints comes back, so a library of
@@ -38,9 +38,10 @@ left out, so use .get():
 Pages are numbered from 1, as printed on the document."""
 
 _INSTRUCTIONS = (
-    "Read-only access to the user's Zotero library through Python. Call search_api "
-    "once to see the available functions, then use execute. Do the filtering and "
-    "summarising in the program: only what it prints returns to you."
+    "Read-only access to the user's Zotero library through Python. Everything goes "
+    "through execute: write code that calls zotero.search(), zotero.passages() and the "
+    "other zotero.* functions, and print what you need. api_docs only documents those "
+    "functions; it does not search the library."
 )
 
 
@@ -114,15 +115,15 @@ def create_server(api: object | None = None) -> FastMCP:
         return state["api"]
 
     @mcp.tool
-    async def search_api(query: str = "") -> str:
-        """List the functions available inside execute(), with signatures and the fields of the records they return. Give a word to narrow the list; leave it empty for everything."""
-        words = query.lower().split()
+    async def api_docs(topic: str = "") -> str:
+        """Documentation of the zotero.* Python functions available inside execute(): signatures, arguments and the fields of the records they return. This tool does not search the library; to find items or passages, call execute() with code such as print(zotero.search('aedes')). Give a function name or a word (for example 'passages') to narrow the documentation, or leave it empty for all of it."""
+        words = topic.lower().split()
         blocks = [b for b in sections if all(w in b.lower() for w in words)]
-        return "\n\n".join(blocks) or f"Nothing matches {query!r}. Call search_api with no query to see everything."
+        return "\n\n".join(blocks) or f"No documentation mentions {topic!r}. Call api_docs with no topic to see all of it."
 
     @mcp.tool
     async def execute(code: str, timeout_seconds: int = 30) -> str:
-        """Run Python that reads the user's Zotero library. A global `zotero` offers search(), get_item(), fulltext(), find() and passages() (meaning-based search over the PDF text, with page numbers; see search_api for details); results are plain dicts and lists. Only what you print(), or a final bare expression, is returned, so filter and summarise in code instead of printing everything. Read-only; no network or file access."""
+        """Run Python code that reads the user's Zotero library, and get back what it prints. In the code, a global `zotero` offers search(query), get_item(ref), fulltext(ref), find(ref, query) and passages(query), a search by meaning over the PDF text that returns pages. These are Python functions, not tools: call them inside your code, for example code="for h in zotero.passages('kdr resistance', limit=5): print(h.get('citationKey'), h.get('page'), h['text'][:200])". Results are dicts and lists; only what you print (or a final bare expression) comes back, so filter in code. Read-only, no network or file access. See api_docs for arguments and record fields."""
         timeout = max(1, min(int(timeout_seconds), 120))
 
         def run() -> sandbox.RunResult:

@@ -98,6 +98,7 @@ See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 - Read-only: no adding, tagging or annotating items.
 - A timeout stops a script but not a database call already running.
 - Scanned PDFs without a text layer are reported (`needsOcr`) and not indexed.
+- If PyMuPDF is installed in the same environment, it is used to repair malformed PDFs and to recover OCR text layers that the main extractor misses. It is not a dependency (it is under the AGPL); install it yourself if you want this.
 - An index built with one embedding model cannot be queried with another.
 
 ## Authors and origin

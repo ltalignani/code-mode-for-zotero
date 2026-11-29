@@ -125,6 +125,9 @@ def compact_item(item: dict, *, detail: str = "summary") -> dict:
         for field in _FULL_EXTRA_FIELDS:
             if data.get(field):
                 record[field] = data[field]
+    if data.get("deleted"):
+        # Only reachable by asking for the key: searches leave the trash out.
+        record["inTrash"] = True
     return {k: v for k, v in record.items() if v not in (None, "", [])}
 
 

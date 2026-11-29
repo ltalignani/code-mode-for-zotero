@@ -42,7 +42,11 @@ dependencies = [
 [project.optional-dependencies]
 # Vector search. Without numpy the index runs on keywords only.
 embeddings = ["numpy>=1.26"]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "numpy>=1.26"]
+# PyMuPDF (AGPL) only builds test fixtures: it is never imported by the
+# package and never distributed with it.
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "numpy>=1.26", "reportlab>=4", "pymupdf>=1.24"]
+# Building the benchmark library (bench/).
+bench = ["reportlab>=4"]
 
 [project.scripts]
 code-mode-zotero = "code_mode_zotero.codemode_server:main"

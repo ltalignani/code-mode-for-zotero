@@ -170,3 +170,8 @@ def test_macos_uses_sandbox_exec_when_present(monkeypatch):
 def test_no_sandbox_tool_means_no_isolation(monkeypatch):
     monkeypatch.setattr(sys, "platform", "win32")
     assert sandbox.detect_isolation().level == "none"
+
+
+def test_import_zotero_gives_the_same_api_object():
+    result = run("import zotero\nimport zotero as z\nprint(z.hello('you')['greeting'])")
+    assert result.error is None and result.stdout == "hi you\n"

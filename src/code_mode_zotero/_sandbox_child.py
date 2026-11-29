@@ -165,7 +165,11 @@ def main(argv: list[str]) -> int:
     _apply_limits(int(init.get("timeout", 30)) + 5)
 
     sink = _Bounded(int(init.get("max_output", 20_000)))
-    namespace = {"__name__": "__main__", "zotero": _Zotero(channel, init["methods"])}
+    proxy = _Zotero(channel, init["methods"])
+    # Models often begin with "import zotero"; let that give the same object
+    # instead of a ModuleNotFoundError that costs them a turn.
+    sys.modules["zotero"] = proxy  # type: ignore[assignment]
+    namespace = {"__name__": "__main__", "zotero": proxy}
     error = None
     with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
         try:

@@ -6,6 +6,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 - `get_item` marks an item that is in the trash with `inTrash: true` (searches already leave the trash out).
+- `import zotero` works inside scripts and gives the same API object; two of four models tested start scripts that way.
 - Benchmark (`bench/`): a reproducible 200-article Zotero library built from CC BY PLOS papers, with hard cases, and 31 tasks with reference answers.
 
 ### Fixed

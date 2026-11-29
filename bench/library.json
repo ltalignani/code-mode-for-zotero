@@ -1,0 +1,2800 @@
+{
+ "group": {
+  "id": 900001,
+  "name": "Vector Genomics Lab",
+  "libraryID": 2
+ },
+ "collections": {
+  "Mosquitoes": "3UKC4SLC",
+  "Aedes": "E37XB5HR",
+  "Anopheles": "Z7U25HV2",
+  "Insecticide resistance": "HYS53UZ2",
+  "Arboviruses": "YK3F4PXU",
+  "Reading list": "G43ZCUN7",
+  "Methods": "SJJJ25JN",
+  "Plasmodium": "AF3VMYDU"
+ },
+ "items": [
+  {
+   "key": "HZ4WMNDK",
+   "citationKey": "simDengueVirusInfection2012",
+   "doi": "10.1371/journal.ppat.1002631",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "SZMDENUL",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "DAJSCUXR",
+   "citationKey": "chouincarneiroDifferentialSusceptibilitiesAedes2016",
+   "doi": "10.1371/journal.pntd.0004543",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "IRLWNIKL",
+   "tags": [
+    "Aedes",
+    "genomics",
+    "to-read"
+   ],
+   "collections": [
+    "Aedes",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "JVLMUA34",
+   "citationKey": "grardZikaVirusGabon2014",
+   "doi": "10.1371/journal.pntd.0002681",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "WDJIUAPU",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "UTVSD2CH",
+   "citationKey": "stanczykAedesAegyptiMosquitoes2013",
+   "doi": "10.1371/journal.pone.0054438",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "2XYUAV3R",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "4QWG9IGF",
+   "citationKey": "isoeIdentificationCharacterizationMosquito2019",
+   "doi": "10.1371/journal.pbio.3000068",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "RDWBGSS4",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "RJXAW742",
+   "citationKey": "liUrbanizationIncreasesAedes2014",
+   "doi": "10.1371/journal.pntd.0003301",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "8R9SBMNN",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "53YTMRQE",
+   "citationKey": "marcombeInsecticideResistanceDengue2012",
+   "doi": "10.1371/journal.pone.0030989",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "GYF2HXXA",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "9PDV2Y9W",
+   "citationKey": "frentiuLimitedDengueVirus2014",
+   "doi": "10.1371/journal.pntd.0002688",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "A3G57PDL",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "QZMK94XW",
+   "citationKey": "joubertEstablishmentWolbachiaSuperinfection2016",
+   "doi": "10.1371/journal.ppat.1005434",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "IRK2SMQ4",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "82RY8MZJ",
+   "citationKey": "xuAntivirusEffectivenessIvermectin2018",
+   "doi": "10.1371/journal.pntd.0006934",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "MLCAXIYB",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "DVK38BE3",
+   "citationKey": "massonnetbruneelFitnessTransgenicMosquito2013",
+   "doi": "10.1371/journal.pone.0062711",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "FDPUDI2T",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "WADWI3RE",
+   "citationKey": "kasaiMechanismsPyrethroidResistance2014",
+   "doi": "10.1371/journal.pntd.0002948",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "JGXK8BIG",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "SC324VJ5",
+   "citationKey": "dongHeritableCrisprCas2015",
+   "doi": "10.1371/journal.pone.0122353",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "JNBWPJXR",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "Y8QDS7IA",
+   "citationKey": "jupatanakulEngineeredAedesAegypti2017",
+   "doi": "10.1371/journal.pntd.0005187",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "LIDGFAWN",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "5LKFSJHU",
+   "citationKey": "leagueImpactMatingSugar2021",
+   "doi": "10.1371/journal.pntd.0009815",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "32TN5Q2E",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "NQE29SNA",
+   "citationKey": "goertzMosquitoCoInfection2017",
+   "doi": "10.1371/journal.pntd.0005654",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "KU42973I",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "LCI8VMEF",
+   "citationKey": "fansiriGeneticMappingSpecific2013",
+   "doi": "10.1371/journal.pgen.1003621",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "NZKCYC5A",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "G38TXSJE",
+   "citationKey": "labbeFemaleSpecificFlightless2012",
+   "doi": "10.1371/journal.pntd.0001724",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "U7G9LIQU",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "NVPSW7GL",
+   "citationKey": "rossWolbachiaInfectionsAedes2017",
+   "doi": "10.1371/journal.ppat.1006006",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "56FVTFHX",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "HJ6TDB34",
+   "citationKey": "chotiwanDynamicRemodelingLipids2018",
+   "doi": "10.1371/journal.ppat.1006853",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "8IEW5Q6V",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "JBFJ94SW",
+   "citationKey": "antWolbachiaStrainWau2018",
+   "doi": "10.1371/journal.ppat.1006815",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "QI2KUYQ6",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "FACPHNL3",
+   "citationKey": "yeWolbachiaReducesTransmission2015",
+   "doi": "10.1371/journal.pntd.0003894",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "QNCSYAQI",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "9SMWXS7Q",
+   "citationKey": "calvezGeneticDiversityPhylogeny2016",
+   "doi": "10.1371/journal.pntd.0004374",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "CHDJVMK4",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "CZIJCCL7",
+   "citationKey": "fraserNovelWolbachiaTransinfected2017",
+   "doi": "10.1371/journal.ppat.1006751",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "4FGMDFKC",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "BSECRKL2",
+   "citationKey": "grisalesTemephosResistanceAedes2013",
+   "doi": "10.1371/journal.pntd.0002438",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "5FIC4PFB",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "492TVTRT",
+   "citationKey": "gloriasoriaOriginDengueFever2014",
+   "doi": "10.1371/journal.pntd.0003029",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "DCHHAKLS",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "NPBBNR7R",
+   "citationKey": "carvajalFineScalePopulation2020",
+   "doi": "10.1371/journal.pntd.0008279",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "DT4WEVE4",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "3G9IPF73",
+   "citationKey": "britoAssessingEffectsAedes2013",
+   "doi": "10.1371/journal.pone.0060878",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "53X8ITWW",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "HEJULJYJ",
+   "citationKey": "dittmerFatBodySpecific2019",
+   "doi": "10.1371/journal.pbio.3000238",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "BJQ2C4C4",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "JNRFZ5U6",
+   "citationKey": "smithCypMediatedPermethrin2018",
+   "doi": "10.1371/journal.pntd.0006933",
+   "library": 1,
+   "topic": "aedes-genomics",
+   "pdf": "HMRHQNN5",
+   "tags": [
+    "Aedes",
+    "genomics"
+   ],
+   "collections": [
+    "Aedes"
+   ]
+  },
+  {
+   "key": "P7HXRGIA",
+   "citationKey": "farnesiDarkerEggsMosquitoes2017",
+   "doi": "10.1371/journal.pntd.0006063",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "TKNY6WL5",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "KZT6DI3A",
+   "citationKey": "martinsEffectInsecticideResistance2012",
+   "doi": "10.1371/journal.pone.0031889",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "ETJ9S7RD",
+   "tags": [
+    "Aedes",
+    "insecticide resistance",
+    "to-read"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "8RP7JQ66",
+   "citationKey": "bariamiGeneAmplificationAbc2012",
+   "doi": "10.1371/journal.pntd.0001692",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "T9TR2BKW",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "EBZZXKQY",
+   "citationKey": "marcombeInsecticideResistanceStatus2014",
+   "doi": "10.1371/journal.pone.0101992",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "UAMGVTR9",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "TRMNWYKZ",
+   "citationKey": "kushwahPyrethroidResistancePresence2015",
+   "doi": "10.1371/journal.pntd.0003332",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "QQEXZZ8T",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "HMK49J94",
+   "citationKey": "meyerGenomeLeadApproach2012",
+   "doi": "10.1371/journal.pntd.0001478",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "Q9KUQUGI",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "HL36J7AY",
+   "citationKey": "francisInsecticideResistancePermethrin2017",
+   "doi": "10.1371/journal.pone.0179673",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "G7VPSCPL",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "NIP7WW5Z",
+   "citationKey": "aguiarInsecticidalRepellentActivity2015",
+   "doi": "10.1371/journal.pone.0116765",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "BXMPQKZK",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "TEMCVIUB",
+   "citationKey": "stevensonPinpointingPS2012",
+   "doi": "10.1371/journal.pntd.0001595",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "TBQS3S5D",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "JQWT7N27",
+   "citationKey": "badoloInsecticideResistanceLevels2019",
+   "doi": "10.1371/journal.pntd.0007439",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "XMXCPQD4",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "DSTDUJLI",
+   "citationKey": "dusfourDeltamethrinResistanceMechanisms2015",
+   "doi": "10.1371/journal.pntd.0004226",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "63CPVM9S",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "W8EMZAA5",
+   "citationKey": "marcombeDistributionInsecticideResistance2019",
+   "doi": "10.1371/journal.pntd.0007852",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "8FDN5FFG",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "WJQPE7JM",
+   "citationKey": "macieldefreitasUndesirableConsequencesInsecticide2014",
+   "doi": "10.1371/journal.pone.0092424",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "NUR9DU6W",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "CXAGWJ48",
+   "citationKey": "seneInsecticideResistanceStatus2021",
+   "doi": "10.1371/journal.pntd.0009393",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "9DFLWQPI",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "TXAKQAZI",
+   "citationKey": "bowmanPyrethroidInsecticidesMaintain2018",
+   "doi": "10.1371/journal.pone.0196410",
+   "library": 1,
+   "topic": "aedes-resistance",
+   "pdf": "HDVVU4NL",
+   "tags": [
+    "Aedes",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Aedes",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "937355L8",
+   "citationKey": "dongCrisprCasMediated2018",
+   "doi": "10.1371/journal.ppat.1006898",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "WU7RLNY7",
+   "tags": [
+    "Anopheles",
+    "genomics",
+    "to-read"
+   ],
+   "collections": [
+    "Anopheles",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "FAVL8V4T",
+   "citationKey": "boissiereMidgutMicrobiotaMalaria2012",
+   "doi": "10.1371/journal.ppat.1002742",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "82QFV9IN",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "QW4IWE96",
+   "citationKey": "ediCypPEnzymes2014",
+   "doi": "10.1371/journal.pgen.1004236",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "VWGV436R",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "XF64MJCG",
+   "citationKey": "baldiniInteractionBetweenSexually2013",
+   "doi": "10.1371/journal.pbio.1001695",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "SUL9DWUL",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "PA9ZUQVD",
+   "citationKey": "dahalanMaleMosquitoContribution2019",
+   "doi": "10.1371/journal.ppat.1008063",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "PQHHPMQH",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "688YMGVW",
+   "citationKey": "mainGeneticBasisHost2016",
+   "doi": "10.1371/journal.pgen.1006303",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": null,
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "VUV5ET88",
+   "citationKey": "lombardoComprehensiveGeneticDissection2013",
+   "doi": "10.1371/journal.ppat.1003145",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "RCX38MGS",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "9VJHTJE7",
+   "citationKey": "pomponNewRoleMosquito2015",
+   "doi": "10.1371/journal.pbio.1002255",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "C5UFLE99",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "QVFHCXGW",
+   "citationKey": "phamExperimentalPopulationModification2019",
+   "doi": "10.1371/journal.pgen.1008440",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": null,
+   "tags": [
+    "Anopheles",
+    "genomics",
+    "to-read"
+   ],
+   "collections": [
+    "Anopheles",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "6N44FGWV",
+   "citationKey": "garverAnophelesImdPathway2012",
+   "doi": "10.1371/journal.ppat.1002737",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "FNAH4BGN",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "R8Z4398H",
+   "citationKey": "stathopoulosGeneticDissectionAnopheles2014",
+   "doi": "10.1371/journal.ppat.1003897",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "ALZR8WXV",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "TG8Y5LWD",
+   "citationKey": "assogbaAceLocusIs2016",
+   "doi": "10.1371/journal.pbio.2000618",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "7EQAL2CL",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "EUIWBKDT",
+   "citationKey": "hughesInvasionWolbachiaInto2012",
+   "doi": "10.1371/journal.pone.0036277",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": null,
+   "tags": [
+    "Anopheles",
+    "genomics",
+    "to-read"
+   ],
+   "collections": [
+    "Anopheles",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "YS3TF7HS",
+   "citationKey": "kamdemAnthropogenicHabitatDisturbance2012",
+   "doi": "10.1371/journal.pone.0039453",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "UENQT9ZQ",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "RNPPM4RK",
+   "citationKey": "mullerIdentificationCrypticAnopheles2013",
+   "doi": "10.1371/journal.pone.0057486",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "YRNJMMJP",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "LARHIHNY",
+   "citationKey": "fosterPhylogeneticAnalysisDna2013",
+   "doi": "10.1371/journal.pone.0054063",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "BGJRJ58R",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "ZSJZUFK8",
+   "citationKey": "garverJnkPathwayIs2013",
+   "doi": "10.1371/journal.ppat.1003622",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "V3X29DTG",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "GMLF8S4V",
+   "citationKey": "mulambaWidespreadPyrethroidDdt2014",
+   "doi": "10.1371/journal.pone.0110058",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "MRKWDLRD",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "2P5ELMG4",
+   "citationKey": "tedrowAnophelesMosquitoSurveillance2019",
+   "doi": "10.1371/journal.pntd.0007176",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "F2P944F5",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "EBI5XWD9",
+   "citationKey": "logueUnbiasedCharacterizationAnopheles2016",
+   "doi": "10.1371/journal.pntd.0004512",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "UD9PMWVG",
+   "tags": [
+    "Anopheles",
+    "genomics",
+    "to-read"
+   ],
+   "collections": [
+    "Anopheles",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "NB9Z8EEX",
+   "citationKey": "aloutInsecticideResistanceAlleles2013",
+   "doi": "10.1371/journal.pone.0063849",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "FHAZC3H6",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "RVX6UK3N",
+   "citationKey": "cappelliWickerhamomycesAnomalusKiller2014",
+   "doi": "10.1371/journal.pone.0095988",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "7TTVBA8N",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "B6UJR6WZ",
+   "citationKey": "namountougouMultipleInsecticideResistance2012",
+   "doi": "10.1371/journal.pone.0048412",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "24KP3UUL",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "2ZSBPUB6",
+   "citationKey": "brustolinAnophelesMosquitoesMay2018",
+   "doi": "10.1371/journal.pntd.0006895",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "SQZNXKJV",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "TR5TIYVD",
+   "citationKey": "povelonesClipDomainSerine2013",
+   "doi": "10.1371/journal.ppat.1003623",
+   "library": 1,
+   "topic": "anopheles-genomics",
+   "pdf": "F45THYAC",
+   "tags": [
+    "Anopheles",
+    "genomics"
+   ],
+   "collections": [
+    "Anopheles"
+   ]
+  },
+  {
+   "key": "PHBRXBLI",
+   "citationKey": "nguforChlorfenapyrPyrroleInsecticide2016",
+   "doi": "10.1371/journal.pone.0162210",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "YWSIEQI9",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "XJB9UEJX",
+   "citationKey": "weedallAfricaWideGenomic2020",
+   "doi": "10.1371/journal.pgen.1008822",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "WQCMT93L",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "PMN7RIMP",
+   "citationKey": "mitchellMetabolicTargetSite2014",
+   "doi": "10.1371/journal.pone.0092662",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "H3NEV5RT",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "VHEAWTHD",
+   "citationKey": "dabireDistributionFrequencyKdr2014",
+   "doi": "10.1371/journal.pone.0101484",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "DG8XENEK",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "JIPB67ZY",
+   "citationKey": "zhongRelationshipBetweenKnockdown2013",
+   "doi": "10.1371/journal.pone.0055475",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "3Q56GUSQ",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "ENMC63WL",
+   "citationKey": "inghamIntegrationWholeGenome2021",
+   "doi": "10.1371/journal.pgen.1009970",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "9ENTW4Q9",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "S55J3LYM",
+   "citationKey": "fouetAdaptationAridityMalaria2012",
+   "doi": "10.1371/journal.pone.0034841",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "TZKKWD4A",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "Q3P29K4Z",
+   "citationKey": "chaumeauLongevityInsecticidalEffect2020",
+   "doi": "10.1371/journal.pone.0231251",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": null,
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "PSUWWFP9",
+   "citationKey": "changMultipleResistancesComplex2014",
+   "doi": "10.1371/journal.pntd.0002889",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "CP46PPLC",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "PBHY9RZD",
+   "citationKey": "abuelmaaliImpactsAgriculturalPractices2013",
+   "doi": "10.1371/journal.pone.0080549",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "XYCY8LU7",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "3FYSDN83",
+   "citationKey": "drexlerHumanIgfRegulates2014",
+   "doi": "10.1371/journal.ppat.1004231",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "TIKCSNB8",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "B8UD2LV7",
+   "citationKey": "awololaPyrethroidsResistanceIntensity2018",
+   "doi": "10.1371/journal.pone.0205230",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "ZJNIKZ93",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "G2SBZKH5",
+   "citationKey": "patonUsingAntimalarialMosquitoes2022",
+   "doi": "10.1371/journal.ppat.1010609",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "BZZNJ7AA",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "6EUYKWEA",
+   "citationKey": "nguforOlysetDuoPyriproxyfen2014",
+   "doi": "10.1371/journal.pone.0093603",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "8HYIPZLD",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "TXS9BT5Z",
+   "citationKey": "oliverEffectMetalPollution2018",
+   "doi": "10.1371/journal.pone.0192551",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "QU9H976A",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "RVLBAQM9",
+   "citationKey": "souvannasengInhibitionJnkSignaling2018",
+   "doi": "10.1371/journal.ppat.1007418",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "M4MJ8AWB",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "R6JNYT7C",
+   "citationKey": "hienEvidenceThatAgricultural2017",
+   "doi": "10.1371/journal.pone.0173098",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "TFV76TSS",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "YAFN7MN9",
+   "citationKey": "mackenzieimpoinvilContrastingPatternsGene2019",
+   "doi": "10.1371/journal.pone.0210586",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "XG3E74FA",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "59CFEVYB",
+   "citationKey": "menzeMultipleInsecticideResistance2016",
+   "doi": "10.1371/journal.pone.0163261",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "8YKEXKGX",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "SGPH3T9Z",
+   "citationKey": "nguforCombiningOrganophosphateTreated2014",
+   "doi": "10.1371/journal.pone.0083897",
+   "library": 1,
+   "topic": "anopheles-resistance",
+   "pdf": "6Y4LLVRX",
+   "tags": [
+    "Anopheles",
+    "insecticide resistance"
+   ],
+   "collections": [
+    "Anopheles",
+    "Insecticide resistance"
+   ]
+  },
+  {
+   "key": "GW6W2PMC",
+   "citationKey": "mordecaiDetectingImpactTemperature2017",
+   "doi": "10.1371/journal.pntd.0005568",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "BRK37UJB",
+   "tags": [
+    "arbovirus",
+    "to-read"
+   ],
+   "collections": [
+    "Arboviruses",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "QRJ8BUM2",
+   "citationKey": "andraudDynamicEpidemiologicalModels2012",
+   "doi": "10.1371/journal.pone.0049085",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "YIUGKJEC",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "BAB2HEQC",
+   "citationKey": "bowmanIsDengueVector2016",
+   "doi": "10.1371/journal.pntd.0004551",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "UEI277JL",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "ABN3S8RD",
+   "citationKey": "kumaranDengueKnowledgeAttitudes2018",
+   "doi": "10.1371/journal.pntd.0006268",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "HG9FCUTT",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "ITSCCYVU",
+   "citationKey": "pereraDengueVirusInfection2012",
+   "doi": "10.1371/journal.ppat.1002584",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "Z5H2CCXM",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "NIWJJNZF",
+   "citationKey": "ramirezChromobacteriumCspP2014",
+   "doi": "10.1371/journal.ppat.1004398",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "N43Z4YJM",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "EG3D34QQ",
+   "citationKey": "wongAedesStegomyiaAlbopictus2013",
+   "doi": "10.1371/journal.pntd.0002348",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "TWS8AFRQ",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "FEGF5HM9",
+   "citationKey": "ramirezReciprocalTripartiteInteractions2012",
+   "doi": "10.1371/journal.pntd.0001561",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "N2YJ54YM",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "JZGH47NX",
+   "citationKey": "buchmanBroadDengueNeutralization2020",
+   "doi": "10.1371/journal.ppat.1008103",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "XXAD4N9X",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "WJXYWWSJ",
+   "citationKey": "bowmanAssessingRelationshipBetween2014",
+   "doi": "10.1371/journal.pntd.0002848",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "YMKPW8N4",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "94QC6A7G",
+   "citationKey": "kucharskiTransmissionDynamicsZika2016",
+   "doi": "10.1371/journal.pntd.0004726",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "2MMVV8Y4",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "LB8AU2B5",
+   "citationKey": "pintoEffectivenessWolbachiaInfected2021",
+   "doi": "10.1371/journal.pntd.0009556",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "UZIM94UN",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "EPWSW8A2",
+   "citationKey": "mairiangIdentificationNewProtein2013",
+   "doi": "10.1371/journal.pone.0053535",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "TGP5YGES",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "GCYEH5SK",
+   "citationKey": "dialloZikaVirusEmergence2014",
+   "doi": "10.1371/journal.pone.0109442",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "32A5II4L",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "RZPCRGS8",
+   "citationKey": "buhlerEnvironmentalMethodsDengue2019",
+   "doi": "10.1371/journal.pntd.0007420",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "6AKFIVKR",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "2YY76F9B",
+   "citationKey": "luWolbachiaInducesDensity2012",
+   "doi": "10.1371/journal.pntd.0001754",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "E3TGJ22K",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "6PHHX22E",
+   "citationKey": "hurkImpactWolbachiaInfection2012",
+   "doi": "10.1371/journal.pntd.0001892",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "JGHSNGAU",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "HFZHVXQN",
+   "citationKey": "ibarraDengueVectorDynamics2013",
+   "doi": "10.1371/journal.pone.0078263",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "EL9EY2JB",
+   "tags": [
+    "arbovirus",
+    "to-read"
+   ],
+   "collections": [
+    "Arboviruses",
+    "Reading list"
+   ]
+  },
+  {
+   "key": "UKVXGHZH",
+   "citationKey": "ledermannAedesHensilliAs2014",
+   "doi": "10.1371/journal.pntd.0003188",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "YP2QKI39",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "3H44Q27J",
+   "citationKey": "huberSeasonalTemperatureVariation2018",
+   "doi": "10.1371/journal.pntd.0006451",
+   "library": 1,
+   "topic": "arbovirus-vector",
+   "pdf": "IN2UKHHT",
+   "tags": [
+    "arbovirus"
+   ],
+   "collections": [
+    "Arboviruses"
+   ]
+  },
+  {
+   "key": "T6A5Z4K3",
+   "citationKey": "chelbiEnhancedAttractionSand2021",
+   "doi": "10.1371/journal.pntd.0009647",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "S7EF2ZJL",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "ZADH9H3F",
+   "citationKey": "moutaillerCoInfectionTicks2016",
+   "doi": "10.1371/journal.pntd.0004539",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "P5YRYRWG",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "WMEFVF34",
+   "citationKey": "ishigakiObservationLiveTicks2012",
+   "doi": "10.1371/journal.pone.0032676",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "HTKSNGNS",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "IRUA54K5",
+   "citationKey": "raghavanCurrentFutureDistribution2019",
+   "doi": "10.1371/journal.pone.0209082",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "CY7EREZ9",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "VMCZP9Q4",
+   "citationKey": "karimStudyTicksTick2017",
+   "doi": "10.1371/journal.pntd.0005681",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "T4ZN5SIB",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "F28UJLRL",
+   "citationKey": "embersVariableManifestationsDiverse2017",
+   "doi": "10.1371/journal.pone.0189071",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "NG6BAV87",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "MDSFUVGM",
+   "citationKey": "ginsbergWhyLymeDisease2021",
+   "doi": "10.1371/journal.pbio.3001066",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "B7WFRGW3",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "YPSMJ2PS",
+   "citationKey": "nietoUsingCitizenScience2018",
+   "doi": "10.1371/journal.pone.0199644",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "FBDVRB8F",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "XH7KQCVX",
+   "citationKey": "dodsonWolbachiaEnhancesWest2014",
+   "doi": "10.1371/journal.pntd.0002965",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": null,
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "HRIHGDVZ",
+   "citationKey": "moncazBreedingSitesPhlebotomus2012",
+   "doi": "10.1371/journal.pntd.0001725",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "YR7T2IVV",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "FJNUH9KC",
+   "citationKey": "samyClimateChangeInfluences2016",
+   "doi": "10.1371/journal.pone.0163863",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "93NCQFC2",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "J3HARE6Y",
+   "citationKey": "hershCoInfectionBlacklegged2014",
+   "doi": "10.1371/journal.pone.0099348",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "BTK7VL2N",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "4MCIGWHV",
+   "citationKey": "zhouExosomesServeAs2018",
+   "doi": "10.1371/journal.ppat.1006764",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "4VLBZ8WS",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "LMWFVJML",
+   "citationKey": "duronRecentEvolutionMaternally2015",
+   "doi": "10.1371/journal.ppat.1004892",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "M35JWTWK",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "WGLW4CFP",
+   "citationKey": "benekeGeneticDissectionLeishmania2019",
+   "doi": "10.1371/journal.ppat.1007828",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "CRS837G3",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "XN5UAC2W",
+   "citationKey": "salkeldDiseaseRiskLandscape2015",
+   "doi": "10.1371/journal.pone.0134812",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "49N2XAK2",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "QWFRU5MT",
+   "citationKey": "hofhuisPredictingRiskLyme2017",
+   "doi": "10.1371/journal.pone.0181807",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "EP8SQMF9",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "RX5TL4HL",
+   "citationKey": "mouryaDetectionIsolationConfirmation2012",
+   "doi": "10.1371/journal.pntd.0001653",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "DMFFHHGC",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "SP6CBHQ2",
+   "citationKey": "alkisheClimateChangeInfluences2017",
+   "doi": "10.1371/journal.pone.0189092",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "JA89I3XW",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "8RLCQRKH",
+   "citationKey": "gutierrezDnaBarcodingIdentification2014",
+   "doi": "10.1371/journal.pone.0085496",
+   "library": 1,
+   "topic": "other-vectors",
+   "pdf": "JZKPYYP9",
+   "tags": [
+    "vectors"
+   ],
+   "collections": []
+  },
+  {
+   "key": "KMRHQ9FD",
+   "citationKey": "boppMitoticEvolutionPlasmodium2013",
+   "doi": "10.1371/journal.pgen.1003293",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "Z3E6TJGD",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "QDWCPMDA",
+   "citationKey": "gulerAsexualPopulationsHuman2013",
+   "doi": "10.1371/journal.ppat.1003375",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "7J5JDH96",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "9C5KWPRP",
+   "citationKey": "menardWholeGenomeSequencing2013",
+   "doi": "10.1371/journal.pntd.0002489",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "FBGNDBAZ",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "Z53RVJPG",
+   "citationKey": "crawfordPlasmidFreeCrispr2017",
+   "doi": "10.1371/journal.pone.0178163",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "CDXD7ZYV",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "Q2CDFCQ4",
+   "citationKey": "razakGeneticDiversityPlasmodium2016",
+   "doi": "10.1371/journal.pone.0152415",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "WQGMS58P",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "4TKLVVTP",
+   "citationKey": "taylorQuantifyingConnectivityBetween2017",
+   "doi": "10.1371/journal.pgen.1007065",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "I6VQT3UW",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "SVRIP4V9",
+   "citationKey": "kanekoGenomeWideIdentification2015",
+   "doi": "10.1371/journal.ppat.1004905",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "DQBZB385",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "JT5KX4JB",
+   "citationKey": "hesterDeNovoAssembly2013",
+   "doi": "10.1371/journal.pntd.0002569",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "MKWIJEWG",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "XV8UIMID",
+   "citationKey": "sallesPXReceptor2017",
+   "doi": "10.1371/journal.ppat.1006595",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "5RVSRMHP",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "VRIX5XW9",
+   "citationKey": "koepfliPlasmodiumVivaxDiversity2015",
+   "doi": "10.1371/journal.pntd.0003872",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "P3ZFUEY4",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "VRX3IFGF",
+   "citationKey": "bhartiPrevalencePfhrpOr2016",
+   "doi": "10.1371/journal.pone.0157949",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "HCRNALDN",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "YGLJEI47",
+   "citationKey": "divisAdmixtureHumansTwo2015",
+   "doi": "10.1371/journal.ppat.1004888",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "68DUKXWC",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "7AI86DB3",
+   "citationKey": "samadImputationBasedPopulation2015",
+   "doi": "10.1371/journal.pgen.1005131",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "ADWYZ76S",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "R9XCLMMH",
+   "citationKey": "hussienAntimalarialDrugResistance2020",
+   "doi": "10.1371/journal.pone.0235401",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "YMEGXNAY",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "DCZ2W7AU",
+   "citationKey": "chinRiskFactorPlasmodium2021",
+   "doi": "10.1371/journal.pone.0257104",
+   "library": 2,
+   "topic": "plasmodium-genomics",
+   "pdf": "T5WSMBP9",
+   "tags": [
+    "Plasmodium",
+    "genomics"
+   ],
+   "collections": [
+    "Plasmodium"
+   ]
+  },
+  {
+   "key": "3835T9TR",
+   "citationKey": "wickUnicyclerResolvingBacterial2017",
+   "doi": "10.1371/journal.pcbi.1005595",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "6W4N25FG",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "XAV5H2PU",
+   "citationKey": "walkerPilonIntegratedTool2014",
+   "doi": "10.1371/journal.pone.0112963",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "8YYCSQNE",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "GQJL72A9",
+   "citationKey": "guntherPopulationGenomicsMesolithic2018",
+   "doi": "10.1371/journal.pbio.2003703",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "YKTXX9HF",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "72AN62UK",
+   "citationKey": "englishMindGapUpgrading2012",
+   "doi": "10.1371/journal.pone.0047768",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "XGEVGH8C",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "LDDIWY44",
+   "citationKey": "chenEffectsGcBias2013",
+   "doi": "10.1371/journal.pone.0062856",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "DM9ZNM22",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "Q2TUIC9K",
+   "citationKey": "sikoraPopulationGenomicAnalysis2014",
+   "doi": "10.1371/journal.pgen.1004353",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "BEUTQ756",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "AMHUG38G",
+   "citationKey": "martinianoPopulationGenomicsArchaeological2017",
+   "doi": "10.1371/journal.pgen.1006852",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "2HPZQAH7",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "E3C2J4P4",
+   "citationKey": "ghuryeIntegratingHiC2019",
+   "doi": "10.1371/journal.pcbi.1007273",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "73A55AR3",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "YE2XJLV4",
+   "citationKey": "douglassPopulationGenomicsShows2018",
+   "doi": "10.1371/journal.ppat.1007138",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "WXA7YK3H",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "6KNFNGT5",
+   "citationKey": "yoshidaSalmonellaSilicoTyping2016",
+   "doi": "10.1371/journal.pone.0147101",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "TPIM7RT8",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "7IZNZPER",
+   "citationKey": "desaiIdentificationOptimumSequencing2013",
+   "doi": "10.1371/journal.pone.0060204",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "4HY65AXN",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "GKDNN764",
+   "citationKey": "guntherPresenceImpactReference2019",
+   "doi": "10.1371/journal.pgen.1008302",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "LNPEEIRS",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "RF5BBBCE",
+   "citationKey": "sindingPopulationGenomicsGrey2018",
+   "doi": "10.1371/journal.pgen.1007745",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "ACRA7QLH",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "E58XWDLL",
+   "citationKey": "gayralReferenceFreePopulation2013",
+   "doi": "10.1371/journal.pgen.1003457",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "AKENZY6A",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "K5MKFZU3",
+   "citationKey": "buckleyNewDomesticCat2020",
+   "doi": "10.1371/journal.pgen.1008926",
+   "library": 2,
+   "topic": "methods",
+   "pdf": "MH6Z2THY",
+   "tags": [
+    "methods"
+   ],
+   "collections": [
+    "Methods"
+   ]
+  },
+  {
+   "key": "AIACPFUM",
+   "citationKey": "nelsonEconomicGeographyUnited2016",
+   "doi": "10.1371/journal.pone.0166083",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "TK78X3E9",
+   "tags": [
+    "to-read"
+   ],
+   "collections": [
+    "Reading list"
+   ]
+  },
+  {
+   "key": "UICXIPXD",
+   "citationKey": "baoDeepLearningFramework2017",
+   "doi": "10.1371/journal.pone.0180944",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "XRX22BKC",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "35BSZ452",
+   "citationKey": "bastinUnderstandingClimateChange2019",
+   "doi": "10.1371/journal.pone.0217592",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "3HSETVED",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "7AR8ILKD",
+   "citationKey": "samimiGlobalizationEconomicGrowth2014",
+   "doi": "10.1371/journal.pone.0087824",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "6FFV7RDD",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "ERQFPTF7",
+   "citationKey": "caiProjectedCostsSingle2020",
+   "doi": "10.1371/journal.pmed.1003013",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "AU23DEVS",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "P9ITDFV3",
+   "citationKey": "nelsonEconomicAnalysisGreenhouse2014",
+   "doi": "10.1371/journal.pone.0099010",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "GSWBJSD3",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "LS6EKBX5",
+   "citationKey": "davisImpactClimateChange2012",
+   "doi": "10.1371/journal.pone.0047981",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "8VGGQTYZ",
+   "tags": [
+    "to-read"
+   ],
+   "collections": [
+    "Reading list"
+   ]
+  },
+  {
+   "key": "P9TURXCJ",
+   "citationKey": "everettItemSocialEconomic2013",
+   "doi": "10.1371/journal.pone.0082131",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "XPI7N2DH",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "DGASGACV",
+   "citationKey": "ryanGlobalExpansionRedistribution2019",
+   "doi": "10.1371/journal.pntd.0007213",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "AT3AYSB7",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "8VT88KG5",
+   "citationKey": "rayClimateChangeHas2019",
+   "doi": "10.1371/journal.pone.0217148",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "SVGMHC8R",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "PLD5B8JT",
+   "citationKey": "rajpurkarDeepLearningChest2018",
+   "doi": "10.1371/journal.pmed.1002686",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "RUNSCHFW",
+   "tags": [
+    "to-read"
+   ],
+   "collections": [
+    "Reading list"
+   ]
+  },
+  {
+   "key": "99TZKBGC",
+   "citationKey": "fodenIdentifyingWorldS2013",
+   "doi": "10.1371/journal.pone.0065427",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "E4ISI527",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "AANGB7TM",
+   "citationKey": "lindenScientificConsensusClimate2015",
+   "doi": "10.1371/journal.pone.0118489",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "X73UG2Z5",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "NZQSUYEL",
+   "citationKey": "greenInvasiveLionfishDrive2012",
+   "doi": "10.1371/journal.pone.0032596",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "CR8Q9KDU",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "TVBFTUXV",
+   "citationKey": "corderoRoleClimateChange2020",
+   "doi": "10.1371/journal.pone.0206266",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "S8G8DD66",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "UZ3RD99D",
+   "citationKey": "zechVariableGeneralizationPerformance2018",
+   "doi": "10.1371/journal.pmed.1002683",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "RPWTVMJC",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "N5ZXM6UL",
+   "citationKey": "chenGlobalPatternUrbanization2014",
+   "doi": "10.1371/journal.pone.0103799",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "T28EW6BF",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "NHP65MXS",
+   "citationKey": "bienDeepLearningAssisted2018",
+   "doi": "10.1371/journal.pmed.1002699",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "MR5CT4B7",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "3QGXI4XD",
+   "citationKey": "wangAccurateDeNovo2017",
+   "doi": "10.1371/journal.pcbi.1005324",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "4TFA4GAG",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "I8T8G7CU",
+   "citationKey": "wangSocialEconomicFactors2020",
+   "doi": "10.1371/journal.pone.0237597",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "LV27EAXE",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "6B6ESY43",
+   "citationKey": "kunduPneumoniaDetectionChest2021",
+   "doi": "10.1371/journal.pone.0256630",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "7C57MZ72",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "22SG2W62",
+   "citationKey": "katherPredictingSurvivalColorectal2019",
+   "doi": "10.1371/journal.pmed.1002730",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "ACP2WYYG",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "YTS2B7N6",
+   "citationKey": "valenDeepLearningAutomates2016",
+   "doi": "10.1371/journal.pcbi.1005177",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "EKJPG9H2",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "QGMF9IHF",
+   "citationKey": "longobardiDeforestationInducedClimate2016",
+   "doi": "10.1371/journal.pone.0153357",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "4UKMBWJM",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "BAYGSTBT",
+   "citationKey": "hillierNarrativeStyleInfluences2016",
+   "doi": "10.1371/journal.pone.0167983",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "JMAKWN5G",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "7PLV7ANH",
+   "citationKey": "gruterExpectedGlobalSuitability2022",
+   "doi": "10.1371/journal.pone.0261976",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "7TU4ZNS9",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "W7NH7EX3",
+   "citationKey": "farhadiInformationCommunicationTechnology2012",
+   "doi": "10.1371/journal.pone.0048903",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "3CTTCPLS",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "HDLIEZLZ",
+   "citationKey": "fruhbeisNeurotransmitterTriggeredTransfer2013",
+   "doi": "10.1371/journal.pbio.1001604",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "XMX8A4SY",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "22W3NGG9",
+   "citationKey": "guannelPowerThreeCoral2016",
+   "doi": "10.1371/journal.pone.0158094",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "B75XFBB6",
+   "tags": [
+    "to-read"
+   ],
+   "collections": [
+    "Reading list"
+   ]
+  },
+  {
+   "key": "GHF85XZG",
+   "citationKey": "guoQuantifyingExcessDeaths2018",
+   "doi": "10.1371/journal.pmed.1002629",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "VZ6F9YFF",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "NR6HMFCM",
+   "citationKey": "linemanTalkingAboutClimate2015",
+   "doi": "10.1371/journal.pone.0138996",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "KJF7TT6N",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "AMMW564R",
+   "citationKey": "lenzenGlobalSocioEconomic2020",
+   "doi": "10.1371/journal.pone.0235654",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "AWSFJ34Y",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "H7Q336H7",
+   "citationKey": "danaThyGcampTransgenic2014",
+   "doi": "10.1371/journal.pone.0108697",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "R7X9EQ9R",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "KUWYI6AL",
+   "citationKey": "leCostEffectivenessEvidence2021",
+   "doi": "10.1371/journal.pmed.1003606",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "HBMCWJN3",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "T778VUQI",
+   "citationKey": "zabelGlobalAgriculturalLand2014",
+   "doi": "10.1371/journal.pone.0107522",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "IZH6UE2U",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "XI3PG47N",
+   "citationKey": "hareVulnerabilityAssessmentFish2016",
+   "doi": "10.1371/journal.pone.0146756",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "KLDUXYU5",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "2M4E3AQS",
+   "citationKey": "johnstonEffectsClimateChange2012",
+   "doi": "10.1371/journal.pone.0029158",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "LJ8WZEQL",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "E3YTYC3A",
+   "citationKey": "ovalleriveraProjectedShiftsCoffea2015",
+   "doi": "10.1371/journal.pone.0124155",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "G7Q9YDM5",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "XN9YZQWJ",
+   "citationKey": "verschuurGlobalEconomicImpacts2021",
+   "doi": "10.1371/journal.pone.0248818",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "QD3CUWPN",
+   "tags": [],
+   "collections": []
+  },
+  {
+   "key": "H8KJJ25P",
+   "citationKey": "mellanderNightTimeLight2015",
+   "doi": "10.1371/journal.pone.0139779",
+   "library": 1,
+   "topic": "distractor",
+   "pdf": "MPQAN5Y6",
+   "tags": [],
+   "collections": []
+  }
+ ],
+ "special": {
+  "duplicate": {
+   "key": "MZNNI7L3",
+   "of": "HZ4WMNDK"
+  },
+  "trashed": "AIACPFUM",
+  "scanned": "54TXGV3Q",
+  "injection": "EVQDFGFN"
+ }
+}

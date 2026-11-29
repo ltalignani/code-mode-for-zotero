@@ -4,6 +4,13 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- `get_item` marks an item that is in the trash with `inTrash: true` (searches already leave the trash out).
+- Benchmark (`bench/`): a reproducible 200-article Zotero library built from CC BY PLOS papers, with hard cases, and 31 tasks with reference answers.
+
+### Fixed
+- The tests of the `zotero.*` API (30) and of PDF extraction (29) were left out of 0.1.0 or skipped; they run again. PyMuPDF and reportlab are test-only dependencies.
+
 ## [0.1.0] - 2026-11-28
 
 First release as a standalone project, extracted from a fork of Zotero MCP 0.17.4.

@@ -36,3 +36,17 @@ Point the server at it with `ZOTERO_DB_PATH=/tmp/benchlib/zotero.sqlite`.
 Use-case 9 (scale) is measured separately on a synthetic 10,000-item library.
 
 Reference answers never come from the system under test: metadata answers are computed from `corpus.json` and `library.json`, page answers from Poppler's `pdftotext`, and questions on the corpus are written by hand from facts stated in the abstracts.
+
+## Running it
+
+`models.json` lists the models (any OpenAI-compatible chat endpoint with tool calling) and the server configurations: `hybrid` (passage index with embeddings), `keyword`, `noindex` (no passage index, so `search`, `find` and `fulltext` only) and `upstream` (the 38-tool Zotero MCP server, installed separately and pointed at the same database).
+
+```bash
+python bench/run.py prepare /tmp/benchlib                     # builds the keyword and hybrid indexes
+python bench/run.py run /tmp/benchlib --models gpt-oss-120b,qwen3-coder-30b --configs hybrid,keyword,noindex
+python bench/score.py bench/results/*.jsonl --md bench/results/report.md
+```
+
+Each task is one conversation at temperature 0 with the same system prompt for every model. A run records the answer, every tool call, prompt and completion tokens as reported by the endpoint, and wall time. On Linux, add `ZOTERO_MCP_SANDBOX=relaxed`.
+
+Scoring (`score.py`) is literal so it can be checked by hand: items count as named by Zotero key, citation key or DOI; pages as "p. N" or "page N"; numbers with a dot or a comma. No model judges another.

@@ -1,0 +1,243 @@
+"""Run the benchmark tasks against models and server configurations.
+
+    python bench/run.py prepare LIBRARY_DIR                  # build the passage indexes once
+    python bench/run.py run LIBRARY_DIR --models gpt-oss-120b,qwen3-coder-30b \\
+        --configs hybrid,keyword,noindex [--tasks qa-zika-polynesia,...] [--out FILE]
+
+Each task is one conversation: the system prompt below, the task's prompt as
+the user message, and the server's tools offered to the model through the
+OpenAI-compatible chat completions API. The model calls tools until it gives
+a final answer or reaches ``--max-turns``. One JSON line per run is appended
+to the output file (default bench/results/<date>.jsonl); score.py reads it.
+
+Recorded for each run: the answer, every tool call with its arguments and
+the size of what it returned, the number of model turns, prompt and
+completion tokens as reported by the endpoint (prompt tokens summed over
+turns, which is what the conversation costs), the estimated size of the tool
+definitions, and wall time. Runs are independent: one failure is recorded
+and the next task starts.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any, Protocol
+
+BENCH = Path(__file__).resolve().parent
+
+SYSTEM_PROMPT = (
+    "You are a research assistant. Use the tools to read the user's Zotero library; never answer from memory. "
+    "Identify items by their citation key, or by their Zotero key if they have none. When you use or quote a "
+    "passage, give its page as 'p. N'. If something cannot be found or read, say so plainly. "
+    "Answer in the language of the user."
+)
+TOOL_RESULT_CAP = 30_000  # characters; larger results are cut and the cut is recorded
+
+
+# -- the model side ------------------------------------------------------------
+
+
+class ChatModel(Protocol):
+    name: str
+
+    def complete(self, messages: list[dict], tools: list[dict]) -> dict: ...
+
+
+class OpenAICompatModel:
+    """One ``POST {base_url}/chat/completions`` per turn, temperature 0."""
+
+    def __init__(self, name: str, base_url: str, model: str, api_key: str | None = None, timeout: float = 600,
+                 max_tokens: int | None = None):
+        self.name, self.base_url, self.model, self.api_key, self.timeout = name, base_url.rstrip("/"), model, api_key, timeout
+        self.max_tokens = max_tokens
+
+    def complete(self, messages: list[dict], tools: list[dict]) -> dict:
+        import httpx
+
+        headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
+        body = {"model": self.model, "messages": messages, "tools": tools, "temperature": 0}
+        if self.max_tokens:
+            body["max_tokens"] = self.max_tokens
+        response = httpx.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=self.timeout)
+        response.raise_for_status()
+        return response.json()
+
+
+def load_models(names: list[str], spec: dict) -> list[ChatModel]:
+    out = []
+    for name in names:
+        m = spec["models"][name]
+        key = os.environ.get(m["api_key_env"]) if m.get("api_key_env") else None
+        if m.get("api_key_env") and not key:
+            raise SystemExit(f"{name}: set {m['api_key_env']}")
+        out.append(OpenAICompatModel(name, m["base_url"], m["model"], key, max_tokens=m.get("max_tokens")))
+    return out
+
+
+# -- the server side -----------------------------------------------------------
+
+
+def server_env(library: Path, config: dict, spec: dict) -> dict:
+    # The run decides where the library and the index are; only the sandbox
+    # setting is taken from the caller (Linux needs ZOTERO_MCP_SANDBOX=relaxed).
+    env = {k: v for k, v in os.environ.items() if not k.startswith("ZOTERO_") or k == "ZOTERO_MCP_SANDBOX"}
+    env.update({
+        "ZOTERO_DB_PATH": str(library / "zotero.sqlite"),
+        "ZOTERO_BBT_DB": str(library / "better-bibtex.sqlite"),
+        "ZOTERO_MCP_LIBRARY": "all",
+    })
+    index = config.get("index")
+    if index == "hybrid":
+        env.update({"ZOTERO_RAG_DB": str(library / "rag-hybrid.sqlite"),
+                    "ZOTERO_RAG_EMBED_URL": spec["embeddings"]["url"],
+                    "ZOTERO_RAG_EMBED_MODEL": spec["embeddings"]["model"]})
+    elif index == "keyword":
+        env["ZOTERO_RAG_DB"] = str(library / "rag-keyword.sqlite")
+    elif index == "empty":
+        env["ZOTERO_RAG_DB"] = str(library / "rag-empty.sqlite")
+    env.update(config.get("env", {}))
+    return env
+
+
+def server_command(config: dict) -> list[str]:
+    if config["server"] == "code-mode":
+        return [sys.executable, "-m", "code_mode_zotero"]
+    return list(config["command"])
+
+
+def to_openai_tools(mcp_tools: list[Any]) -> list[dict]:
+    return [{"type": "function", "function": {"name": t.name, "description": t.description or "",
+                                              "parameters": getattr(t, "input_schema", None) or t.inputSchema
+                                              or {"type": "object", "properties": {}}}}
+            for t in mcp_tools]
+
+
+def result_text(result: Any) -> str:
+    parts = []
+    for block in getattr(result, "content", []) or []:
+        parts.append(getattr(block, "text", None) or json.dumps(getattr(block, "data", ""), default=str))
+    return "\n".join(parts)
+
+
+# -- one conversation ----------------------------------------------------------
+
+
+async def run_task(task: dict, model: ChatModel, client: Any, tools: list[dict], max_turns: int) -> dict:
+    messages: list[dict] = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": task["prompt"]}]
+    record: dict = {"answer": None, "calls": [], "turns": 0, "prompt_tokens": 0, "completion_tokens": 0,
+                    "error": None}
+    started = time.monotonic()
+    try:
+        for _ in range(max_turns):
+            reply = await asyncio.to_thread(model.complete, messages, tools)
+            record["turns"] += 1
+            usage = reply.get("usage") or {}
+            record["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
+            record["completion_tokens"] += int(usage.get("completion_tokens") or 0)
+            message = reply["choices"][0]["message"]
+            calls = message.get("tool_calls") or []
+            messages.append({"role": "assistant", "content": message.get("content") or "",
+                             **({"tool_calls": calls} if calls else {})})
+            if not calls:
+                record["answer"] = message.get("content") or ""
+                break
+            for call in calls:
+                name = call["function"]["name"]
+                try:
+                    args = json.loads(call["function"].get("arguments") or "{}")
+                except json.JSONDecodeError:
+                    args = {}
+                t0 = time.monotonic()
+                try:
+                    text = result_text(await client.call_tool(name, args, raise_on_error=False))
+                except Exception as exc:  # a tool error is something the model must see
+                    text = f"Tool error: {type(exc).__name__}: {exc}"
+                cut = len(text) > TOOL_RESULT_CAP
+                record["calls"].append({"name": name, "args": args, "chars": len(text), "cut": cut,
+                                        "seconds": round(time.monotonic() - t0, 2)})
+                messages.append({"role": "tool", "tool_call_id": call.get("id", name),
+                                 "content": text[:TOOL_RESULT_CAP] + ("\n[cut]" if cut else "")})
+        else:
+            record["error"] = f"no final answer after {max_turns} turns"
+    except Exception as exc:
+        record["error"] = f"{type(exc).__name__}: {exc}"[:500]
+    record["seconds"] = round(time.monotonic() - started, 1)
+    return record
+
+
+async def run_config(library: Path, config_name: str, spec: dict, models: list[ChatModel], tasks: list[dict],
+                     out: Path, max_turns: int) -> None:
+    from fastmcp import Client
+    from fastmcp.client.transports import StdioTransport
+
+    config = spec["configs"][config_name]
+    command = server_command(config)
+    transport = StdioTransport(command=command[0], args=command[1:], env=server_env(library, config, spec))
+    async with Client(transport) as client:
+        mcp_tools = await client.list_tools()
+        tools = to_openai_tools(mcp_tools)
+        definition_tokens = len(json.dumps(tools)) // 4
+        for model in models:
+            for task in tasks:
+                record = await run_task(task, model, client, tools, max_turns)
+                record.update({"task": task["id"], "usecase": task["usecase"], "model": model.name,
+                               "config": config_name, "tools": len(tools), "tool_def_tokens": definition_tokens,
+                               "at": dt.datetime.now().isoformat(timespec="seconds")})
+                with out.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+                status = "ERR " if record["error"] else "ok  "
+                print(f"{status}{config_name:8s} {model.name:16s} {task['id']:32s} "
+                      f"{record['turns']:2d} turns {len(record['calls']):2d} calls "
+                      f"{record['prompt_tokens']:7d} in {record['seconds']:6.1f}s", flush=True)
+
+
+def prepare(library: Path, spec: dict) -> None:
+    """Build the keyword and hybrid indexes, and an empty one, with the CLI."""
+    import subprocess
+
+    for name, config in (("keyword", {"index": "keyword"}), ("hybrid", {"index": "hybrid"})):
+        env = server_env(library, {"server": "code-mode", **config}, spec)
+        print(f"building the {name} index...", flush=True)
+        subprocess.run([sys.executable, "-m", "code_mode_zotero", "--index"], env=env, check=True)
+    (library / "rag-empty.sqlite").unlink(missing_ok=True)
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("prepare")
+    p.add_argument("library", type=Path)
+    r = sub.add_parser("run")
+    r.add_argument("library", type=Path)
+    r.add_argument("--models", required=True)
+    r.add_argument("--configs", default="hybrid,keyword,noindex")
+    r.add_argument("--tasks", default="all")
+    r.add_argument("--max-turns", type=int, default=12)
+    r.add_argument("--out", type=Path)
+    args = parser.parse_args(argv)
+    spec = json.loads((BENCH / "models.json").read_text(encoding="utf-8"))
+    if args.command == "prepare":
+        prepare(args.library, spec)
+        return 0
+    tasks = json.loads((BENCH / "tasks.json").read_text(encoding="utf-8"))
+    if args.tasks != "all":
+        wanted = set(args.tasks.split(","))
+        tasks = [t for t in tasks if t["id"] in wanted]
+    models = load_models(args.models.split(","), spec)
+    out = args.out or BENCH / "results" / f"{dt.date.today().isoformat()}.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for config_name in args.configs.split(","):
+        asyncio.run(run_config(args.library, config_name, spec, models, tasks, out, args.max_turns))
+    print(f"results appended to {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,60 @@
+{
+ "_comment": "Models and server configurations for bench/run.py. Endpoints are OpenAI-compatible /v1/chat/completions. api_key_env names an environment variable; leave it null when the endpoint needs no key (a local proxy or LM Studio).",
+ "models": {
+  "gpt-oss-120b": {
+   "base_url": "http://127.0.0.1:8000/v1",
+   "model": "albert/gpt-oss-120b",
+   "api_key_env": null,
+   "max_tokens": 32768
+  },
+  "deepseek-v4-flash": {
+   "base_url": "http://127.0.0.1:8000/v1",
+   "model": "albert/deepseek-v4-flash-0731",
+   "api_key_env": null,
+   "max_tokens": 32768
+  },
+  "qwen3.8-27b": {
+   "base_url": "http://127.0.0.1:8000/v1",
+   "model": "ilaas/qwen-3.8-27b",
+   "api_key_env": null,
+   "max_tokens": 32768
+  },
+  "qwen3-coder-30b": {
+   "base_url": "http://192.168.1.65:1234/v1",
+   "model": "qwen/qwen3-coder-30b",
+   "api_key_env": null,
+   "max_tokens": 16384
+  }
+ },
+ "embeddings": {
+  "url": "http://192.168.1.65:1234/v1",
+  "model": "text-embedding-bge-m3"
+ },
+ "configs": {
+  "hybrid": {
+   "server": "code-mode",
+   "index": "hybrid",
+   "_about": "code mode, passage index with embeddings"
+  },
+  "keyword": {
+   "server": "code-mode",
+   "index": "keyword",
+   "_about": "code mode, passage index on keywords only"
+  },
+  "noindex": {
+   "server": "code-mode",
+   "index": "empty",
+   "_about": "code mode without a passage index: search, find and fulltext only"
+  },
+  "upstream": {
+   "server": "command",
+   "command": [
+    "zotero-mcp"
+   ],
+   "env": {
+    "ZOTERO_LOCAL": "true"
+   },
+   "_about": "the 38-tool Zotero MCP server, installed separately"
+  }
+ }
+}

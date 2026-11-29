@@ -223,13 +223,26 @@ class Library:
 
 
 def make_scanned(source: Path, target: Path, pages: int = 3) -> bool:
-    """An image-only PDF of the first pages, like a scan with no text layer."""
-    if not (shutil.which("pdftoppm") and shutil.which("img2pdf")):
+    """An image-only PDF of the first pages, like a scan with no text layer.
+
+    Pages are rendered by Poppler's pdftoppm and placed as images with
+    reportlab, so no text survives.
+    """
+    if not shutil.which("pdftoppm"):
+        return False
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfgen import canvas
+    except ImportError:
         return False
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["pdftoppm", "-r", "100", "-gray", "-png", "-f", "1", "-l", str(pages), str(source), f"{tmp}/p"], check=True)
-        images = sorted(Path(tmp).glob("p*.png"))
-        subprocess.run(["img2pdf", *map(str, images), "-o", str(target)], check=True)
+        subprocess.run(["pdftoppm", "-r", "100", "-gray", "-png", "-f", "1", "-l", str(pages), str(source), f"{tmp}/p"],
+                       check=True)
+        pdf = canvas.Canvas(str(target), pagesize=A4)
+        for image in sorted(Path(tmp).glob("p*.png")):
+            pdf.drawImage(str(image), 0, 0, width=A4[0], height=A4[1])
+            pdf.showPage()
+        pdf.save()
     return True
 
 

@@ -50,7 +50,7 @@ Claude Desktop, in `claude_desktop_config.json`:
     "zotero": {
       "command": "code-mode-zotero",
       "env": {
-        "ZOTERO_RAG_EMBED_URL": "http://localhost:1234/v1",
+        "ZOTERO_RAG_EMBED_URL": "http://127.0.0.1:1234/v1",
         "ZOTERO_RAG_EMBED_MODEL": "text-embedding-bge-m3"
       }
     }

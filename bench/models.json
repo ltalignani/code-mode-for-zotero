@@ -20,14 +20,14 @@
    "max_tokens": 32768
   },
   "qwen3-coder-30b": {
-   "base_url": "http://192.168.1.65:1234/v1",
+   "base_url": "http://127.0.0.1:1234/v1",
    "model": "qwen/qwen3-coder-30b",
    "api_key_env": null,
    "max_tokens": 16384
   }
  },
  "embeddings": {
-  "url": "http://192.168.1.65:1234/v1",
+  "url": "http://127.0.0.1:1234/v1",
   "model": "text-embedding-bge-m3"
  },
  "configs": {

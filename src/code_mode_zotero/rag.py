@@ -214,7 +214,9 @@ class OpenAICompatEmbedder:
         self.batch_size = batch_size
         self.timeout = timeout
         self.max_chars = max_chars
-        self.id = f"{model}@{self.base_url}"
+        # The model name alone: the same model reached at another address (the
+        # laptop's IP changes between home and work) gives the same vectors.
+        self.id = model
 
     @classmethod
     def from_env(cls) -> OpenAICompatEmbedder | None:
@@ -252,6 +254,11 @@ def httpx_errors() -> type[Exception]:
     import httpx
 
     return httpx.HTTPError
+
+
+def _same_model(stored: str | None, current: str) -> bool:
+    """Stored ids from before 0.2 carry "@<url>" after the model name."""
+    return bool(stored) and stored.split("@", 1)[0] == current.split("@", 1)[0]
 
 
 def _normalized(vector: list[float]) -> bytes:
@@ -388,7 +395,7 @@ class RagIndex:
             return False
         # A keyword-only run keeps vectors made earlier; a run with an
         # embedder redoes items that were stored with another one (or none).
-        return self.embedder is None or row[1] == self.embedder.id
+        return self.embedder is None or _same_model(row[1], self.embedder.id)
 
     def put(self, item_key: str, library: int | None, signature: str, chunks: list[Chunk]) -> None:
         """Replace everything stored for one item."""

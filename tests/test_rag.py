@@ -259,7 +259,7 @@ def test_embedder_comes_from_the_environment_only_when_a_url_is_set(monkeypatch)
     assert OpenAICompatEmbedder.from_env() is None
     monkeypatch.setenv("ZOTERO_RAG_EMBED_URL", "http://h/v1")
     monkeypatch.setenv("ZOTERO_RAG_EMBED_MODEL", "bge-m3")
-    assert OpenAICompatEmbedder.from_env().id == "bge-m3@http://h/v1"
+    assert OpenAICompatEmbedder.from_env().id == "bge-m3"
 
 
 # -- noise -----------------------------------------------------------------
@@ -348,3 +348,18 @@ def test_an_index_from_before_stems_is_migrated_without_touching_vectors(tmp_pat
     again = RagIndex(path)
     assert [h["page"] for h in again.search("moustique résistant")] == [1]
     assert again.status()["withVectors"] == 1
+
+
+def test_an_embedder_at_a_new_address_keeps_the_stored_vectors(tmp_path):
+    import sqlite3
+
+    path = tmp_path / "addr.sqlite"
+    idx = RagIndex(path, WordEmbedder())
+    idx.put("AAAA2222", 0, "s1", [Chunk(1, 0, "genome")])
+    idx.close()
+    db = sqlite3.connect(path)
+    db.execute("UPDATE docs SET embedder = 'fake-words@http://192.168.1.65:1234/v1'")  # an id from 0.1
+    db.commit()
+    db.close()
+    again = RagIndex(path, WordEmbedder())
+    assert again.is_current("AAAA2222", "s1")

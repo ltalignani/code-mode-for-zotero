@@ -45,6 +45,17 @@ TOOL_RESULT_CAP = 30_000  # characters; larger results are cut and the cut is re
 # -- the model side ------------------------------------------------------------
 
 
+class QuotaExhausted(RuntimeError):
+    """The endpoint's daily request quota is spent: waiting minutes will not help."""
+
+
+def daily_quota_spent(response) -> bool:
+    text = response.text.lower()
+    remaining = response.headers.get("x-ratelimit-remaining-requests")
+    reset = response.headers.get("x-ratelimit-reset-requests", "")
+    return "per day" in text or (remaining == "0" and "h" in reset)
+
+
 class ChatModel(Protocol):
     name: str
 
@@ -74,6 +85,9 @@ class OpenAICompatModel:
                                   timeout=self.timeout)
             if response.status_code != 429 and response.status_code < 500:
                 break
+            if response.status_code == 429 and daily_quota_spent(response):
+                raise QuotaExhausted(f"{self.name}: daily quota spent ({response.text[:120]}); "
+                                     f"resets in {response.headers.get('x-ratelimit-reset-requests', '?')}")
             retry_after = response.headers.get("retry-after", "")
             pause = min(float(retry_after), 300) if retry_after.replace(".", "", 1).isdigit() else wait
             self.waited += pause
@@ -179,6 +193,8 @@ async def run_task(task: dict, model: ChatModel, client: Any, tools: list[dict],
                                  "content": text[:TOOL_RESULT_CAP] + ("\n[cut]" if cut else "")})
         else:
             record["error"] = f"no final answer after {max_turns} turns"
+    except QuotaExhausted:
+        raise
     except Exception as exc:
         record["error"] = f"{type(exc).__name__}: {exc}"[:500]
     waited = getattr(model, "waited", 0.0) - waited_before
@@ -194,7 +210,7 @@ def finished_runs(out: Path) -> set[tuple]:
         for line in out.read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
             if not (r.get("error") or "").startswith(("HTTPStatusError", "ConnectError", "ReadTimeout")):
-                done.add((r["config"], r["model"], r["task"]))
+                done.add((r["config"], r["model"], r["task"], r.get("rep", 0)))
     return done
 
 
@@ -207,7 +223,7 @@ def drop_unfinished(out: Path) -> None:
 
 
 async def run_config(library: Path, config_name: str, spec: dict, models: list[ChatModel], tasks: list[dict],
-                     out: Path, max_turns: int, skip: set[tuple] = frozenset()) -> None:
+                     out: Path, max_turns: int, skip: set[tuple] = frozenset(), repeat: int = 1) -> None:
     from fastmcp import Client
     from fastmcp.client.transports import StdioTransport
 
@@ -219,19 +235,56 @@ async def run_config(library: Path, config_name: str, spec: dict, models: list[C
         tools = to_openai_tools(mcp_tools)
         definition_tokens = len(json.dumps(tools)) // 4
         for model in models:
-            for task in tasks:
-                if (config_name, model.name, task["id"]) in skip:
-                    continue
-                record = await run_task(task, model, client, tools, max_turns)
-                record.update({"task": task["id"], "usecase": task["usecase"], "model": model.name,
-                               "config": config_name, "tools": len(tools), "tool_def_tokens": definition_tokens,
-                               "at": dt.datetime.now().isoformat(timespec="seconds")})
-                with out.open("a", encoding="utf-8") as fh:
-                    fh.write(json.dumps(record, ensure_ascii=False) + "\n")
-                status = "ERR " if record["error"] else "ok  "
-                print(f"{status}{config_name:8s} {model.name:16s} {task['id']:32s} "
-                      f"{record['turns']:2d} turns {len(record['calls']):2d} calls "
-                      f"{record['prompt_tokens']:7d} in {record['seconds']:6.1f}s", flush=True)
+            stopped = False
+            for rep in range(repeat):
+                if stopped:
+                    break
+                for task in tasks:
+                    if (config_name, model.name, task["id"], rep) in skip:
+                        continue
+                    try:
+                        record = await run_task(task, model, client, tools, max_turns)
+                    except QuotaExhausted as exc:
+                        print(f"STOP {config_name} {model.name}: {exc}. Rerun later with --resume.", flush=True)
+                        stopped = True
+                        break
+                    record["rep"] = rep
+                    _write(record, task, model, config_name, tools, definition_tokens, out)
+
+
+def _write(record: dict, task: dict, model: ChatModel, config_name: str, tools: list, definition_tokens: int,
+           out: Path) -> None:
+    record.update({"task": task["id"], "usecase": task["usecase"], "model": model.name,
+                   "config": config_name, "tools": len(tools), "tool_def_tokens": definition_tokens,
+                   "at": dt.datetime.now().isoformat(timespec="seconds")})
+    with out.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    status = "ERR " if record["error"] else "ok  "
+    print(f"{status}{config_name:8s} {model.name:16s} {task['id']:32s} "
+          f"{record['turns']:2d} turns {len(record['calls']):2d} calls "
+          f"{record['prompt_tokens']:7d} in {record['seconds']:6.1f}s", flush=True)
+
+
+def preflight(models: list[ChatModel], configs: list[str], spec: dict) -> list[str]:
+    """One tiny request to each model and, for hybrid, to the embeddings
+    endpoint. Returns the problems; an empty list means go."""
+    import httpx
+
+    problems = []
+    for model in models:
+        try:
+            model.complete([{"role": "user", "content": "Reply with: ok"}], [])
+        except Exception as exc:
+            problems.append(f"model {model.name}: {type(exc).__name__}: {str(exc)[:160]}")
+    if any(spec["configs"][c].get("index") == "hybrid" for c in configs):
+        url = spec["embeddings"]["url"].rstrip("/") + "/embeddings"
+        try:
+            r = httpx.post(url, json={"model": spec["embeddings"]["model"], "input": ["ok"]}, timeout=30)
+            r.raise_for_status()
+        except Exception as exc:
+            problems.append(f"embeddings {url}: {type(exc).__name__}: {str(exc)[:160]} "
+                            "(the hybrid config would silently fall back to keywords)")
+    return problems
 
 
 def prepare(library: Path, spec: dict) -> None:
@@ -257,6 +310,8 @@ def main(argv: list[str]) -> int:
     r.add_argument("--tasks", default="all")
     r.add_argument("--max-turns", type=int, default=12)
     r.add_argument("--out", type=Path)
+    r.add_argument("--repeat", type=int, default=1,
+                   help="run every task N times; single runs are too noisy to compare passes")
     r.add_argument("--resume", action="store_true",
                    help="skip runs already in --out; rerun those that failed on the endpoint (429, timeouts)")
     args = parser.parse_args(argv)
@@ -271,13 +326,18 @@ def main(argv: list[str]) -> int:
     models = load_models(args.models.split(","), spec)
     out = args.out or BENCH / "results" / f"{dt.date.today().isoformat()}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
+    problems = preflight(models, args.configs.split(","), spec)
+    if problems:
+        print("Not starting:\n  " + "\n  ".join(problems), file=sys.stderr)
+        return 1
     skip: set[tuple] = set()
     if args.resume:
         drop_unfinished(out)
         skip = finished_runs(out)
         print(f"resuming: {len(skip)} runs already done", flush=True)
     for config_name in args.configs.split(","):
-        asyncio.run(run_config(args.library, config_name, spec, models, tasks, out, args.max_turns, skip))
+        asyncio.run(run_config(args.library, config_name, spec, models, tasks, out, args.max_turns, skip,
+                               args.repeat))
     print(f"results appended to {out}")
     return 0
 

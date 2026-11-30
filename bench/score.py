@@ -4,7 +4,7 @@
 
 Reads the runs written by run.py and the reference answers in tasks.json,
 scores every run, and prints, for each model and configuration: the share
-of tasks passed, the pass rate per use-case, and the median prompt tokens,
+of runs passed (with --repeat, every repetition counts), the pass rate per use-case, and the median prompt tokens,
 tool calls and seconds per task. With --md the same tables are written as
 Markdown, with a per-task grid.
 
@@ -190,9 +190,14 @@ def main(argv: list[str]) -> int:
         for task_id in sorted(tasks, key=lambda t: (tasks[t]["usecase"], t)):
             cells = []
             for key in sorted(groups):
-                run = next((r for r in groups[key] if r["task"] == task_id), None)
-                cells.append("-" if run is None else ("pass" if run["score"]["passed"] else
-                                                      "FAIL" + (f" ({run['score'].get('why')[:30]})" if run["score"].get("why") else "")))
+                these = [r for r in groups[key] if r["task"] == task_id]
+                if not these:
+                    cells.append("-")
+                elif len(these) == 1:
+                    sc = these[0]["score"]
+                    cells.append("pass" if sc["passed"] else "FAIL" + (f" ({sc['why'][:30]})" if sc.get("why") else ""))
+                else:  # repeated runs: how many passed
+                    cells.append(f"{sum(r['score']['passed'] for r in these)}/{len(these)}")
             grid.append(f"| {task_id} | " + " | ".join(cells) + " |")
         args.md.write_text("# Benchmark results\n\n" + table + "\n\n## Per task\n\n" + "\n".join(grid) + "\n",
                            encoding="utf-8")

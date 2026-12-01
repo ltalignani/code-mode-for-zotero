@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
 ### Added
 - `get_item` marks an item that is in the trash with `inTrash: true` (searches already leave the trash out).
 - `import zotero` works inside scripts and gives the same API object; two of four models tested start scripts that way.

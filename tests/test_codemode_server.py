@@ -182,3 +182,12 @@ def test_tool_descriptions_say_the_zotero_functions_are_called_in_code(server):
     tools = {t.name: t for t in asyncio.run(server.list_tools())}
     assert "does not search the library" in tools["api_docs"].description
     assert "not tools" in tools["execute"].description
+
+
+def test_the_execute_example_prints_passages_whole():
+    import re
+
+    execute = next(t for t in asyncio.run(cs.create_server(ZoteroAPI(bbt=None)).list_tools()) if t.name == "execute")
+    example = re.search(r'code="(.+?)"\. ', execute.description).group(1)
+    assert "[:" not in example  # models copy the example; a slice there cut answers off
+    assert "Use passages() for questions" in execute.description

@@ -6,4 +6,4 @@ Date: 2026-11-28 · Status: accepted
 
 **Decision.** Expose `api_docs` and `execute`. The model reads the API on demand and writes a short Python script; only what the script prints comes back.
 
-**Consequences.** About 350 tokens of definitions. Filtering and joining happen in code. Scripts must be contained (ADR 3), and the API must return small stable records rather than prose.
+**Consequences.** About 420 tokens of definitions. Filtering and joining happen in code. Scripts must be contained (ADR 3), and the API must return small stable records rather than prose.

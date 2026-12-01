@@ -17,6 +17,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `search` returns 50 records by default instead of 10, and its documentation says that exactly `limit` records means there may be more. In the benchmark, models took the first 10 hits for the whole answer.
 - The `search_api` tool is renamed `api_docs`, and both tool descriptions now say that the `zotero.*` functions are called inside `execute` code. In the first benchmark pass, gpt-oss-120b called `search_api` as if it searched the library (224 calls against 70 to `execute`) and called `passages` and `get_item` as tools, which used up its turns. The definitions grow from about 260 to 350 tokens.
 
+- The `execute` description says when to use `passages()` (what papers say) and when `search()` (finding items), and its example prints passages whole. The earlier example sliced them to 200 characters, models copied it, and answers lay past the cut. Definitions: about 420 tokens.
+
 ### Fixed
 - The embedder stored in the index is identified by its model name only. It used to include the endpoint URL, so the same model reached at a new address (a laptop moving between networks) made `--index` recompute every vector. Indexes built by 0.1 are recognised.
 - The tests of the `zotero.*` API (30) and of PDF extraction (29) were left out of 0.1.0 or skipped; they run again. PyMuPDF and reportlab are test-only dependencies.

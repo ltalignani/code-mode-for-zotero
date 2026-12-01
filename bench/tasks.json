@@ -294,7 +294,7 @@
   "usecase": 6,
   "prompt": "Compare ce que disent mes articles sur les mécanismes de résistance aux pyréthrinoïdes chez Anopheles : mutations kdr et détoxification métabolique. Cite les articles et les pages.",
   "gold": {
-   "kind": "keys",
+   "kind": "cover",
    "keys": [
     "JIPB67ZY",
     "R6JNYT7C"
@@ -306,7 +306,7 @@
   "usecase": 6,
   "prompt": "Across my library, which mosquito species are reported as Zika vectors, and with what evidence?",
   "gold": {
-   "kind": "keys",
+   "kind": "cover",
    "keys": [
     "UKVXGHZH",
     "DAJSCUXR"

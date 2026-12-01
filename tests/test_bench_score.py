@@ -79,3 +79,9 @@ def test_titles_and_unambiguous_author_year_identify_items():
     assert score_mod.named_keys("Dong et al., 2015 report 5.5 %", layout) == {"AAAA2222"}
     assert score_mod.named_keys("Smith et al. (2015)", layout) == set()  # two Smith 2015: ambiguous
     assert score_mod.named_keys("« Another paper on mosquitoes and their genomes »", layout) == {"BBBB2222"}
+
+
+def test_a_synthesis_may_cite_more_than_the_expected_items():
+    task = {"gold": {"kind": "cover", "keys": ["AAAA2222"]}}
+    assert score_mod.score(run("smithMosquito2020, leeVector2019 and others"), task, LAYOUT)["passed"]
+    assert not score_mod.score(run("leeVector2019 only"), task, LAYOUT)["passed"]

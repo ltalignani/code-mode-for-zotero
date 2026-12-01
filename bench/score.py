@@ -14,6 +14,8 @@ Scoring is deliberately literal so that it can be checked by hand:
   title appears in the answer, or "Lastname et al. (year)" when no other
   item shares that first author and year; the benchmark's duplicate counts
   as its original;
+* a synthesis (``cover``) passes when every expected item is cited, however
+  many other relevant items the answer also cites;
 * a page counts when written "p. N", "page N", "pages N" or "N" right after
   "à la page";
 * numbers match with a dot or a comma as decimal separator;
@@ -123,6 +125,11 @@ def score(run: dict, task: dict, layout: dict) -> dict:
         out["recall"] = hit / len(expected)
         out["precision"] = hit / len(named) if named else 0.0
         out["passed"] = out["recall"] == 1.0 and out["precision"] >= 0.8
+    elif kind == "cover":
+        named = named_keys(answer, layout)
+        expected = set(gold["keys"])
+        out["recall"] = len(named & expected) / len(expected)
+        out["passed"] = out["recall"] == 1.0
     elif kind == "key":
         out["passed"] = gold["key"] in named_keys(answer, layout)
     elif kind == "page":

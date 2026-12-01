@@ -13,6 +13,8 @@ roadmap), a ``prompt`` (French or English, as a user would write it) and a
 
 * ``keys``     the answer must name these items (by key or citation key);
                precision and recall are reported.
+* ``cover``    the answer must cite at least these items; citing other
+               relevant ones is fine (a synthesis draws on many papers).
 * ``key``      exactly one item.
 * ``page``     the page number of a quoted passage in a given item.
 * ``facts``    the answer must contain every string in ``all`` (numbers,
@@ -179,7 +181,7 @@ SYNTHESIS = [
 def qa_tasks(by_ck: dict) -> list[dict]:
     tasks = [{"id": i, "usecase": u, "prompt": p, "gold": {"kind": "facts", "key": by_ck[ck]["key"], "all": facts}}
              for i, u, ck, p, facts in QA]
-    tasks += [{"id": i, "usecase": u, "prompt": p, "gold": {"kind": "keys", "keys": [by_ck[c]["key"] for c in cks]}}
+    tasks += [{"id": i, "usecase": u, "prompt": p, "gold": {"kind": "cover", "keys": [by_ck[c]["key"] for c in cks]}}
               for i, u, p, cks in SYNTHESIS]
     return tasks
 

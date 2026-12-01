@@ -111,8 +111,10 @@ def test_format_result_notes_truncation_errors_and_isolation():
 
 
 def test_self_test_expects_the_network_and_data_writes_to_be_blocked():
-    rows = {name: (outcome, expected) for name, outcome, expected in sandbox.check_sandbox()}
-    assert rows["network"] == ("blocked", True)
+    isolation = sandbox.detect_isolation()
+    rows = {name: (outcome, expected) for name, outcome, expected in sandbox.check_sandbox(isolation)}
+    if isolation.level != "none":  # no namespace or sandbox-exec here: nothing can block the network
+        assert rows["network"] == ("blocked", True)
     assert rows["write data to a file"] == ("blocked", True)
     assert rows["call a method the API does not have"] == ("blocked", True)
 

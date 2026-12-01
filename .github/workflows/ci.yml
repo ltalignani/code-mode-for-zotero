@@ -21,8 +21,16 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
+          # setup-uv installs this Python for uv only, not as a system Python:
+          # create and activate a virtual environment and install into it.
+          activate-environment: true
+      - name: Allow unprivileged user namespaces (Linux sandbox)
+        # Ubuntu 24.04 runners restrict them through AppArmor; the sandbox
+        # needs them to put scripts in an empty network namespace.
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: Install
-        run: uv pip install --system -e ".[dev]"
+        run: uv pip install -e ".[dev]"
       - name: Lint
         run: ruff check src tests
       - name: Test

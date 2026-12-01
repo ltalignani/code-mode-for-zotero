@@ -136,11 +136,16 @@ def detect_isolation(*, relaxed: bool | None = None) -> Isolation:
 
 
 def allowed_methods(api: object) -> list[str]:
-    """Public callables of the API object, which are the only calls a script may make."""
+    """Public callables of the API object, which are the only calls a script may make.
+
+    An API object can withhold some with a ``withheld_methods`` attribute.
+    """
+    withheld = set(getattr(api, "withheld_methods", ()))
     return sorted(
         name
         for name in dir(type(api))
-        if not name.startswith("_") and callable(getattr(type(api), name))
+        if not name.startswith("_") and name != "withheld_methods"
+        and callable(getattr(type(api), name)) and name not in withheld
     )
 
 

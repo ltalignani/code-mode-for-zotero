@@ -39,7 +39,7 @@ Reference answers never come from the system under test: metadata answers are co
 
 ## Running it
 
-`models.json` lists the models (any OpenAI-compatible chat endpoint with tool calling) and the server configurations: `hybrid` (passage index with embeddings), `keyword`, `noindex` (no passage index, so `search`, `find` and `fulltext` only) and `upstream` (the 38-tool Zotero MCP server, installed separately and pointed at the same database).
+`models.json` lists the models (any OpenAI-compatible chat endpoint with tool calling) and the server configurations: `hybrid` (passage index with embeddings), `keyword`, `noindex` (no passage index, and `rag_index` withheld so the model cannot build one; `search`, `find` and `fulltext` only) and `upstream` (the 38-tool Zotero MCP server, installed separately and pointed at the same database).
 
 ```bash
 python bench/run.py prepare /tmp/benchlib                     # builds the keyword and hybrid indexes

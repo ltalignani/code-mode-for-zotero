@@ -45,14 +45,20 @@ _INSTRUCTIONS = (
 )
 
 
-def build_sections(api_class: type = ZoteroAPI) -> list[str]:
-    """One text section per public method, then the record fields.
+def build_sections(api: object | type = ZoteroAPI) -> list[str]:
+    """One text section per method a script may call, then the record fields.
 
-    Sections stay whole: a docstring has blank lines in it, so narrowing the
-    list has to work on sections and not on paragraphs.
+    ``api`` is an API object, or a class for its default methods. Sections stay
+    whole: a docstring has blank lines in it, so narrowing the list has to work
+    on sections and not on paragraphs.
     """
+    if isinstance(api, type):
+        api = api.__new__(api)
+        if isinstance(api, ZoteroAPI):  # the class default, as its __init__ would set it
+            api.withheld_methods = ZoteroAPI(backend=object(), bbt=None, rag=None).withheld_methods
+    api_class = type(api)
     sections = []
-    for name in sandbox.allowed_methods(api_class.__new__(api_class)):
+    for name in sandbox.allowed_methods(api):
         method = getattr(api_class, name)
         signature = str(inspect.signature(method)).replace("(self, ", "(").replace("(self)", "()")
         sections.append(f"zotero.{name}{signature}\n{inspect.getdoc(method) or ''}")
@@ -107,7 +113,7 @@ def create_server(api: object | None = None) -> FastMCP:
     # call is made from this one thread however many scripts are running.
     library_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="zotero-library")
     state: dict[str, object] = {}
-    sections = build_sections(type(api) if api is not None else ZoteroAPI)
+    sections = build_sections(api if api is not None else ZoteroAPI)
 
     def get_api() -> object:
         if "api" not in state:

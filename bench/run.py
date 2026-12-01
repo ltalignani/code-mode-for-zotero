@@ -127,7 +127,10 @@ def server_env(library: Path, config: dict, spec: dict) -> dict:
     elif index == "keyword":
         env["ZOTERO_RAG_DB"] = str(library / "rag-keyword.sqlite")
     elif index == "empty":
+        # No passage index, and scripts may not build one: passages() finds
+        # nothing, and rag_index() is not offered.
         env["ZOTERO_RAG_DB"] = str(library / "rag-empty.sqlite")
+        env["ZOTERO_MCP_INDEXING"] = "off"
     env.update(config.get("env", {}))
     return env
 
@@ -228,6 +231,9 @@ async def run_config(library: Path, config_name: str, spec: dict, models: list[C
     from fastmcp.client.transports import StdioTransport
 
     config = spec["configs"][config_name]
+    if config.get("index") == "empty":  # start every such run from a really empty index
+        for suffix in ("", "-wal", "-shm"):
+            (library / f"rag-empty.sqlite{suffix}").unlink(missing_ok=True)
     command = server_command(config)
     transport = StdioTransport(command=command[0], args=command[1:], env=server_env(library, config, spec))
     async with Client(transport) as client:

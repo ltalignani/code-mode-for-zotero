@@ -17,6 +17,7 @@ Nothing here writes to the library.
 
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -184,6 +185,12 @@ class ZoteroAPI:
         self._library = library
         self._bbt = bbt
         self._rag = rag
+        # ZOTERO_MCP_INDEXING=off keeps scripts from building or refreshing the
+        # passage index (rag_index); it is then built only from the command line.
+        self.withheld_methods = (
+            ("rag_index",) if os.environ.get("ZOTERO_MCP_INDEXING", "").strip().lower() in {"off", "0", "false", "no"}
+            else ()
+        )
 
     @property
     def backend(self) -> Any:

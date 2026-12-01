@@ -193,3 +193,13 @@ def test_the_execute_example_prints_passages_whole():
     example = re.search(r'code="(.+?)"\. ', execute.description).group(1)
     assert "[:" not in example  # models copy the example; a slice there cut answers off
     assert "Use passages() for questions" in execute.description
+
+
+def test_indexing_can_be_withheld_from_scripts(monkeypatch):
+    monkeypatch.setenv("ZOTERO_MCP_INDEXING", "off")
+    api = ZoteroAPI(bbt=None)
+    assert "rag_index" not in sandbox.allowed_methods(api)
+    assert "passages" in sandbox.allowed_methods(api)
+    assert not any(s.startswith("zotero.rag_index") for s in cs.build_sections(ZoteroAPI))
+    monkeypatch.delenv("ZOTERO_MCP_INDEXING")
+    assert "rag_index" in sandbox.allowed_methods(ZoteroAPI(bbt=None))

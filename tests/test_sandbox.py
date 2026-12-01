@@ -108,8 +108,10 @@ def test_calls_go_through_the_callers_dispatcher():
 def test_a_script_cannot_write_data_to_disk(tmp_path):
     target = tmp_path / "out.txt"
     out = run(f"with open({str(target)!r}, 'w') as f:\n    f.write('x')")
-    assert "OSError" in out.error
-    assert not target.exists() or target.read_text() == ""
+    # Linux: the zero file-size limit raises OSError on write. macOS with
+    # full isolation: sandbox-exec refuses the open, a PermissionError.
+    assert "OSError" in out.error or "PermissionError" in out.error
+    assert not target.exists() or target.stat().st_size == 0
 
 
 @pytest.mark.skipif(sandbox.detect_isolation().level == "none", reason="no OS sandbox here")

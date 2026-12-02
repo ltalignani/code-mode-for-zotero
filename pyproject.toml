@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "code-mode-for-zotero"
-version = "0.2.0"
+version = "0.2.1"
 description = "A local MCP server that lets an AI assistant read your Zotero library by writing short Python scripts, run in a sandbox, with page-level passage search."
 readme = "README.md"
 requires-python = ">=3.10"

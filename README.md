@@ -70,6 +70,16 @@ code-mode-zotero --index --force      # rebuild everything, e.g. after changing 
 
 Passages are cut from each PDF without crossing a page, cleaned of reference lists, tables and line numbers, and stored in one SQLite file. Keyword search uses French and English word stems, so "pyréthrinoïde" finds "pyréthrinoïdes". When an embeddings endpoint is configured (LM Studio, Ollama, vLLM or any OpenAI-compatible `/v1/embeddings`), passages are also ranked by meaning and the two rankings are merged. If the endpoint is unreachable, search falls back to keywords and says so in each result.
 
+A hosted embeddings API works too. With Perplexity, for example:
+
+```bash
+export ZOTERO_RAG_EMBED_URL=https://api.perplexity.ai/v1
+export ZOTERO_RAG_EMBED_MODEL=pplx-embed-v1-0.6b   # or pplx-embed-v1-4b
+export ZOTERO_RAG_EMBED_KEY=...                    # an API key, billed separately from a Perplexity subscription
+```
+
+The text of your PDFs is then sent to that provider while the index is built, and each search query afterwards. Keep a local server if your library holds unpublished or confidential documents.
+
 ## What it runs, reads, writes and sends
 
 This section is complete; if the code does something not listed here, it is a bug.
@@ -90,7 +100,7 @@ See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 | `ZOTERO_MCP_LIBRARY` | `all` | `all`, `0` (personal) or a group id |
 | `ZOTERO_MCP_SANDBOX` | `strict` | `relaxed` runs scripts without full isolation |
 | `ZOTERO_RAG_DB` | `~/.local/share/code-mode-for-zotero/rag.sqlite` | Passage index |
-| `ZOTERO_RAG_EMBED_URL` | none | OpenAI-compatible endpoint, e.g. `http://localhost:1234/v1` |
+| `ZOTERO_RAG_EMBED_URL` | none | OpenAI-compatible endpoint, e.g. `http://localhost:1234/v1` or `https://api.perplexity.ai/v1` |
 | `ZOTERO_RAG_EMBED_MODEL` | `nomic-embed-text` | Embedding model name |
 | `ZOTERO_RAG_EMBED_KEY` | none | Bearer token, if the endpoint needs one |
 

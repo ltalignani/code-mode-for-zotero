@@ -252,6 +252,24 @@ def test_embedder_posts_batches_and_keeps_order(monkeypatch):
     assert seen[0][3] == {"Authorization": "Bearer secret"}
 
 
+def test_embedder_decodes_perplexity_base64_int8_vectors(monkeypatch):
+    import base64
+
+    import httpx
+
+    from code_mode_zotero.rag import OpenAICompatEmbedder
+
+    packed = base64.b64encode(bytes([3, 0, 0xFD, 127])).decode()  # 3, 0, -3, 127
+
+    def post(url, json, headers, timeout):
+        data = [{"index": 0, "object": "embedding", "embedding": packed}]
+        return httpx.Response(200, json={"data": data}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+    emb = OpenAICompatEmbedder("https://api.perplexity.ai/v1", "pplx-embed-v1-0.6b", "k")
+    assert emb.embed(["text"]) == [[3.0, 0.0, -3.0, 127.0]]
+
+
 def test_embedder_comes_from_the_environment_only_when_a_url_is_set(monkeypatch):
     from code_mode_zotero.rag import OpenAICompatEmbedder
 

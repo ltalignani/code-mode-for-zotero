@@ -246,8 +246,23 @@ class OpenAICompatEmbedder:
             rows = sorted(response.json()["data"], key=lambda r: r.get("index", 0))
             if len(rows) != len(batch):
                 raise ValueError(f"asked for {len(batch)} embeddings, got {len(rows)}")
-            out.extend(r["embedding"] for r in rows)
+            out.extend(_as_floats(r["embedding"]) for r in rows)
         return out
+
+
+def _as_floats(value: list[float] | str) -> list[float]:
+    """Perplexity sends each vector as base64-encoded signed int8, not floats.
+
+    Its default ``encoding_format`` is ``base64_int8`` and it offers no float
+    option. Vectors are normalised before storage, so the int8 scale does not
+    matter for cosine similarity.
+    """
+    if isinstance(value, str):
+        import base64
+        from array import array
+
+        return [float(x) for x in array("b", base64.b64decode(value))]
+    return value
 
 
 def httpx_errors() -> type[Exception]:

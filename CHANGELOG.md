@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-02
+
+### Fixed
+- Embeddings returned as base64-encoded int8 strings, the only format Perplexity's `/v1/embeddings` offers, are now decoded. Indexing with `pplx-embed-v1-*` failed before.
+
+### Documentation
+- README and PRIVACY.md describe using a hosted embeddings API, with Perplexity as the example, and what it receives.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

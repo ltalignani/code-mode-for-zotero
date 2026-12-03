@@ -19,7 +19,7 @@ The plugin starts a local MCP server with two tools. Instead of one tool per ope
 In Claude Code:
 
 ```
-/plugin install code-mode-for-zotero --marketplace ltalignani/zotero-mcp-code-mode
+/plugin install code-mode-for-zotero --marketplace ltalignani/code-mode-for-zotero
 ```
 
 ## Settings
@@ -46,7 +46,7 @@ Set `ZOTERO_RAG_EMBED_URL` and `ZOTERO_RAG_EMBED_MODEL` in that terminal first i
 - **Writes**: the passage index in `~/.local/share/code-mode-for-zotero/` and a cache of extracted text in `~/.cache/code-mode-for-zotero/`. Nothing in your Zotero folder.
 - **Sends**: passage text and search queries to the embeddings endpoint you configure, if any, and nowhere else. No telemetry. `uvx` downloads the package from PyPI (`pypi.org`, `files.pythonhosted.org`) on first start.
 
-Details: [privacy policy](https://github.com/ltalignani/zotero-mcp-code-mode/blob/main/PRIVACY.md), [security policy](https://github.com/ltalignani/zotero-mcp-code-mode/blob/main/SECURITY.md), [source and full documentation](https://github.com/ltalignani/zotero-mcp-code-mode).
+Details: [privacy policy](https://github.com/ltalignani/code-mode-for-zotero/blob/main/PRIVACY.md), [security policy](https://github.com/ltalignani/code-mode-for-zotero/blob/main/SECURITY.md), [source and full documentation](https://github.com/ltalignani/code-mode-for-zotero).
 
 ## Authors
 

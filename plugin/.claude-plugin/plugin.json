@@ -5,10 +5,10 @@
   "description": "Read your local Zotero library: search items, open full texts and find the passages that answer a question, with page numbers. Claude writes short Python scripts that run in a sandbox on your computer. Read-only.",
   "author": {
     "name": "Loïc Talignani and Thierry Valéro",
-    "url": "https://github.com/ltalignani/zotero-mcp-code-mode"
+    "url": "https://github.com/ltalignani/code-mode-for-zotero"
   },
-  "homepage": "https://github.com/ltalignani/zotero-mcp-code-mode#readme",
-  "repository": "https://github.com/ltalignani/zotero-mcp-code-mode",
+  "homepage": "https://github.com/ltalignani/code-mode-for-zotero#readme",
+  "repository": "https://github.com/ltalignani/code-mode-for-zotero",
   "license": "MIT",
   "keywords": [
     "zotero",
@@ -20,9 +20,9 @@
     "rag"
   ],
   "icon": "./assets/icon.png",
-  "documentationUrl": "https://github.com/ltalignani/zotero-mcp-code-mode#readme",
-  "supportUrl": "https://github.com/ltalignani/zotero-mcp-code-mode/issues",
-  "privacyPolicyUrl": "https://github.com/ltalignani/zotero-mcp-code-mode/blob/main/PRIVACY.md",
+  "documentationUrl": "https://github.com/ltalignani/code-mode-for-zotero#readme",
+  "supportUrl": "https://github.com/ltalignani/code-mode-for-zotero/issues",
+  "privacyPolicyUrl": "https://github.com/ltalignani/code-mode-for-zotero/blob/main/PRIVACY.md",
   "network": {
     "hosts": [
       "pypi.org",

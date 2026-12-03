@@ -3,7 +3,7 @@
   "description": "Code Mode for Zotero: read your local Zotero library from Claude.",
   "owner": {
     "name": "Loïc Talignani and Thierry Valéro",
-    "url": "https://github.com/ltalignani/zotero-mcp-code-mode"
+    "url": "https://github.com/ltalignani/code-mode-for-zotero"
   },
   "plugins": [
     {

@@ -63,7 +63,7 @@ The `env` block is optional; without it, passage search works on keywords only. 
 Claude Code and Claude Desktop can also use the Claude plugin in [`plugin/`](plugin/), which starts the server with `uvx` and adds a skill for citing pages:
 
 ```
-/plugin install code-mode-for-zotero --marketplace ltalignani/zotero-mcp-code-mode
+/plugin install code-mode-for-zotero --marketplace ltalignani/code-mode-for-zotero
 ```
 
 ## Passage search

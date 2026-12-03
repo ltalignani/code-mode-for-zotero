@@ -77,8 +77,21 @@ def _local_defaults() -> None:
     A client such as Claude Desktop starts the server with only the variables
     in its own config, so they cannot be assumed to come from a shell profile.
     """
+    _drop_blank_settings()
     os.environ.setdefault("ZOTERO_LOCAL", "true")
     os.environ.setdefault("ZOTERO_BACKEND", "sqlite")
+
+
+def _drop_blank_settings() -> None:
+    """Treat an empty ZOTERO_* variable as unset.
+
+    A plugin passes every optional setting through, empty when the user left it
+    blank, and some clients leave an unfilled ``${user_config.KEY}`` as it is.
+    Either would otherwise override a default ("" as the embedding model).
+    """
+    for name, value in list(os.environ.items()):
+        if name.startswith("ZOTERO_") and (not value.strip() or value.startswith("${")):
+            del os.environ[name]
 
 
 def _library_from_env() -> int | None:

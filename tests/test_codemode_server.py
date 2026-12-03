@@ -203,3 +203,16 @@ def test_indexing_can_be_withheld_from_scripts(monkeypatch):
     assert not any(s.startswith("zotero.rag_index") for s in cs.build_sections(ZoteroAPI))
     monkeypatch.delenv("ZOTERO_MCP_INDEXING")
     assert "rag_index" in sandbox.allowed_methods(ZoteroAPI(bbt=None))
+
+
+def test_blank_or_unfilled_settings_count_as_unset(monkeypatch):
+    import os
+
+    monkeypatch.setenv("ZOTERO_RAG_EMBED_MODEL", "")
+    monkeypatch.setenv("ZOTERO_MCP_LIBRARY", "  ")
+    monkeypatch.setenv("ZOTERO_DB_PATH", "${user_config.zotero_db_path}")
+    monkeypatch.setenv("ZOTERO_RAG_EMBED_URL", "http://127.0.0.1:1234/v1")
+    cs._local_defaults()
+    for name in ("ZOTERO_RAG_EMBED_MODEL", "ZOTERO_MCP_LIBRARY", "ZOTERO_DB_PATH"):
+        assert name not in os.environ
+    assert os.environ["ZOTERO_RAG_EMBED_URL"] == "http://127.0.0.1:1234/v1"

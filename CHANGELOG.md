@@ -4,6 +4,16 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-03
+
+### Added
+- Claude plugin in `plugin/`: the MCP server launched by `uvx code-mode-for-zotero==0.2.2`, a skill that tells Claude when to use `passages()`, `search()` and the other functions and how to cite pages, and settings for the database path and the embeddings endpoint. `.claude-plugin/marketplace.json` makes it installable from this repository.
+- `code-mode-for-zotero` command, the same as `code-mode-zotero`, so `uvx code-mode-for-zotero` works.
+
+### Changed
+- numpy is a core dependency; the `embeddings` extra is kept but adds nothing.
+- An empty `ZOTERO_*` variable, or one left as `${...}`, counts as unset. An empty `ZOTERO_MCP_LIBRARY` stopped the server before.
+
 ## [0.2.1] - 2026-12-02
 
 ### Fixed

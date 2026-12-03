@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "zotero": {
+      "command": "uvx",
+      "args": ["code-mode-for-zotero==0.2.2"],
+      "env": {
+        "ZOTERO_DB_PATH": "${user_config.zotero_db_path}",
+        "ZOTERO_RAG_EMBED_URL": "${user_config.embed_url}",
+        "ZOTERO_RAG_EMBED_MODEL": "${user_config.embed_model}",
+        "ZOTERO_RAG_EMBED_KEY": "${user_config.embed_key}"
+      }
+    }
+  }
+}

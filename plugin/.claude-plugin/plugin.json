@@ -1,0 +1,58 @@
+{
+  "name": "code-mode-for-zotero",
+  "displayName": "Code Mode for Zotero",
+  "version": "0.2.2",
+  "description": "Read your local Zotero library: search items, open full texts and find the passages that answer a question, with page numbers. Claude writes short Python scripts that run in a sandbox on your computer. Read-only.",
+  "author": {
+    "name": "Loïc Talignani and Thierry Valéro",
+    "url": "https://github.com/ltalignani/zotero-mcp-code-mode"
+  },
+  "homepage": "https://github.com/ltalignani/zotero-mcp-code-mode#readme",
+  "repository": "https://github.com/ltalignani/zotero-mcp-code-mode",
+  "license": "MIT",
+  "keywords": [
+    "zotero",
+    "bibliography",
+    "references",
+    "research",
+    "citations",
+    "pdf",
+    "rag"
+  ],
+  "documentationUrl": "https://github.com/ltalignani/zotero-mcp-code-mode#readme",
+  "supportUrl": "https://github.com/ltalignani/zotero-mcp-code-mode/issues",
+  "privacyPolicyUrl": "https://github.com/ltalignani/zotero-mcp-code-mode/blob/main/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  },
+  "userConfig": {
+    "zotero_db_path": {
+      "type": "string",
+      "title": "Zotero database",
+      "description": "Full path to zotero.sqlite. Leave empty if Zotero keeps its data in the default place (~/Zotero) or in the folder set in Zotero's preferences.",
+      "default": ""
+    },
+    "embed_url": {
+      "type": "string",
+      "title": "Embeddings endpoint (optional)",
+      "description": "OpenAI-compatible /v1 endpoint for search by meaning, such as http://127.0.0.1:1234/v1 for LM Studio. Leave empty for keyword search only. Passage text and queries are sent to this endpoint.",
+      "default": ""
+    },
+    "embed_model": {
+      "type": "string",
+      "title": "Embeddings model",
+      "description": "Model name at that endpoint, such as text-embedding-bge-m3. Use the same model that built the index.",
+      "default": ""
+    },
+    "embed_key": {
+      "type": "string",
+      "title": "Embeddings API key",
+      "description": "Only for a hosted endpoint that needs one. Leave empty for LM Studio or Ollama.",
+      "sensitive": true,
+      "default": ""
+    }
+  }
+}

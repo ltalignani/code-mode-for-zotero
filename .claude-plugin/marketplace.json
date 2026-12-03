@@ -1,0 +1,15 @@
+{
+  "name": "code-mode-for-zotero",
+  "description": "Code Mode for Zotero: read your local Zotero library from Claude.",
+  "owner": {
+    "name": "Loïc Talignani and Thierry Valéro",
+    "url": "https://github.com/ltalignani/zotero-mcp-code-mode"
+  },
+  "plugins": [
+    {
+      "name": "code-mode-for-zotero",
+      "source": "./plugin",
+      "description": "Read your local Zotero library and cite passages with page numbers, through sandboxed Python scripts."
+    }
+  ]
+}

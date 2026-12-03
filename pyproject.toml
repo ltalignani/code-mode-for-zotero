@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "code-mode-for-zotero"
-version = "0.2.1"
+version = "0.2.2"
 description = "A local MCP server that lets an AI assistant read your Zotero library by writing short Python scripts, run in a sandbox, with page-level passage search."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -37,11 +37,14 @@ dependencies = [
     "snowballstemmer>=2.2",
     # Calls to the embeddings endpoint the user configures. Nothing else.
     "httpx>=0.27",
+    # Vector search over the passage index.
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
-# Vector search. Without numpy the index runs on keywords only.
-embeddings = ["numpy>=1.26"]
+# Kept so that `code-mode-for-zotero[embeddings]` still installs; numpy is
+# a core dependency since 0.2.2.
+embeddings = []
 # PyMuPDF (AGPL) only builds test fixtures: it is never imported by the
 # package and never distributed with it.
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "numpy>=1.26", "reportlab>=4", "pymupdf>=1.24"]
@@ -50,6 +53,8 @@ bench = ["reportlab>=4"]
 
 [project.scripts]
 code-mode-zotero = "code_mode_zotero.codemode_server:main"
+# Same command under the package name, so `uvx code-mode-for-zotero==X.Y.Z` works.
+code-mode-for-zotero = "code_mode_zotero.codemode_server:main"
 
 [project.urls]
 Homepage = "https://github.com/ltalignani/code-mode-for-zotero"

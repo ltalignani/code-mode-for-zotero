@@ -38,7 +38,7 @@ Every library in the database is searched (personal and groups) unless `ZOTERO_M
 Requires Python 3.10 or later and Zotero installed on the same computer (it does not need to be running).
 
 ```bash
-uv tool install 'code-mode-for-zotero[embeddings]'    # or: pipx install ..., pip install ...
+uv tool install code-mode-for-zotero           # or: pipx install ..., pip install ...
 code-mode-zotero --check-sandbox                       # what scripts can and cannot do here
 ```
 
@@ -59,6 +59,12 @@ Claude Desktop, in `claude_desktop_config.json`:
 ```
 
 The `env` block is optional; without it, passage search works on keywords only. Claude Desktop does not read your shell profile, so variables go in this block.
+
+Claude Code and Claude Desktop can also use the Claude plugin in [`plugin/`](plugin/), which starts the server with `uvx` and adds a skill for citing pages:
+
+```
+/plugin install code-mode-for-zotero --marketplace ltalignani/zotero-mcp-code-mode
+```
 
 ## Passage search
 

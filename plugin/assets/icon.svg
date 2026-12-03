@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="224" fill="#1E3A4C"/>
+  <!-- page with folded corner -->
+  <path d="M300 196 H612 L740 324 V828 Q740 852 716 852 H300 Q276 852 276 828 V220 Q276 196 300 196 Z" fill="#F7F4EC"/>
+  <path d="M612 196 V300 Q612 324 636 324 H740 Z" fill="#D9D2C1"/>
+  <!-- text lines -->
+  <rect x="340" y="292" width="220" height="30" rx="15" fill="#C9C2B2"/>
+  <rect x="340" y="364" width="336" height="30" rx="15" fill="#C9C2B2"/>
+  <!-- highlighted passage -->
+  <rect x="320" y="424" width="376" height="112" rx="22" fill="#F2B544"/>
+  <rect x="340" y="448" width="336" height="26" rx="13" fill="#7A5310" opacity="0.55"/>
+  <rect x="340" y="488" width="250" height="26" rx="13" fill="#7A5310" opacity="0.55"/>
+  <rect x="340" y="566" width="300" height="30" rx="15" fill="#C9C2B2"/>
+  <!-- code chevrons -->
+  <path d="M430 664 L366 724 L430 784" fill="none" stroke="#1E3A4C" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M586 664 L650 724 L586 784" fill="none" stroke="#1E3A4C" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M532 652 L484 796" fill="none" stroke="#1E3A4C" stroke-width="36" stroke-linecap="round"/>
+</svg>

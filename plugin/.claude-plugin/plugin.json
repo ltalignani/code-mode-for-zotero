@@ -19,6 +19,7 @@
     "pdf",
     "rag"
   ],
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/ltalignani/zotero-mcp-code-mode#readme",
   "supportUrl": "https://github.com/ltalignani/zotero-mcp-code-mode/issues",
   "privacyPolicyUrl": "https://github.com/ltalignani/zotero-mcp-code-mode/blob/main/PRIVACY.md",

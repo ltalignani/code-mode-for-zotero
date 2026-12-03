@@ -38,7 +38,7 @@
     },
     "embed_url": {
       "type": "string",
-      "title": "Embeddings endpoint (optional)",
+      "title": "Embeddings endpoint",
       "description": "OpenAI-compatible /v1 endpoint for search by meaning, such as http://127.0.0.1:1234/v1 for LM Studio. Leave empty for keyword search only. Passage text and queries are sent to this endpoint.",
       "default": ""
     },

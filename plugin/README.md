@@ -19,7 +19,17 @@ The plugin starts a local MCP server with two tools. Instead of one tool per ope
 In Claude Code:
 
 ```
-/plugin install code-mode-for-zotero --marketplace ltalignani/code-mode-for-zotero
+/plugin marketplace add ltalignani/code-mode-for-zotero
+/plugin install code-mode-for-zotero@code-mode-for-zotero
+```
+
+Or from a terminal, in one step: `claude plugin install code-mode-for-zotero --marketplace ltalignani/code-mode-for-zotero`.
+
+To set the options from a terminal:
+
+```bash
+echo '{"embed_url":"http://127.0.0.1:1234/v1","embed_model":"text-embedding-bge-m3"}' \
+  | claude plugin configure code-mode-for-zotero@code-mode-for-zotero --values-stdin
 ```
 
 ## Settings
